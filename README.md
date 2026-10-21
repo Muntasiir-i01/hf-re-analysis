@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Revision analysis — parsimonious redevelopment of the Ahmad et al. (2017) heart-failure mortality model
 
 Data: UCI Heart Failure Clinical Records (CC BY 4.0, DOI 10.24432/C5Z89R), `data/heart_failure_clinical_records_dataset.csv`.
@@ -38,3 +39,6 @@ The repository includes the result tables (`output/*.csv`), text summaries (`out
 
 Notes: absolute risks are computed as 1 - exp(-exp(logH0(t) + LP)), with logH0 the log cumulative baseline hazard at
 LP = 0 (raw LPs can be large, so S0 itself can underflow). Predictions verified against `survfit(coxph, newdata=)`.
+=======
+# hf-re-analysis
+>>>>>>> 809a54b2bf7c9b7309d7c15368d7186e1a39487e
