@@ -2,8 +2,7 @@
 # Everything else stays local: manuscripts, reviewer comments, response letter, personal notes,
 # literature notes, run logs, bootstrap caches, local reference copies, R/RStudio session files.
 /*
-!/.gitignore
-!/README.md
+
 !/SAP.md
 !/LICENSE
 !/run_all.sh
