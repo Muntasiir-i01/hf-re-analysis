@@ -1,0 +1,49 @@
+Explicit spline term matches Hmisc::rcspline.eval: PASS
+Uniform shrinkage factor (full-process corrected slope, ORIG_rcs): 0.886
+
+Coefficients (unshrunk -> shrunk):
+   term     beta beta_shrunk      se
+ age_s1 -0.01251    -0.01108 0.02406
+ age_s2  0.05763     0.05103 0.02344
+  ef_s1 -0.09770    -0.08652 0.01837
+  ef_s2  0.11660     0.10326 0.03312
+  sc_s1  1.71984     1.52309 0.69130
+  sc_s2 -2.23861    -1.98252 1.06763
+
+log H0(100) at LP = 0: -0.107165  -> S0(100) = 0.407230 ; mean LP = -1.37143 ; S(100) at mean LP = 0.7962
+mean predicted 100-d risk 0.2469 vs KM 0.2503
+Knots: age 45 60 75.4 | LVEF 25 38 60 | SC 0.8 1.1 2.1 
+Reference patient (60 y, LVEF 40%, SC 1.0): LP = -2.14211, S(100) = 0.8999, risk = 10.0%
+
+Worked examples (verified vs survfit):
+ patient age serum_creatinine ejection_fraction high_blood_pressure LP_flex
+       A  55              1.0                50                   0 -2.2812
+       B  60              1.5                35                   1 -1.4424
+       C  70              2.5                25                   1  0.0218
+       D  65              2.0                30                   0 -0.7462
+ risk100_flex risk100_linear3
+          8.8             9.3
+         19.1            23.7
+         60.1            58.0
+         34.7            38.4
+
+Risk groups (flexible model, tertiles of predicted risk):
+        group   n deaths_total n_at_risk_100 KM_risk100 KM_lo KM_hi
+          Low 100            8            71        6.1   1.2  10.6
+ Intermediate  99           24            56       23.4  14.3  31.6
+         High 100           64            46       45.5  34.5  54.6
+ mean_pred_risk100 pred_range    HR HR_lo HR_hi
+               9.8   4.9-13.0  1.00    NA    NA
+              18.1  13.0-25.4  3.40  1.53  7.56
+              46.1  26.1-97.2 10.97  5.25 22.90
+DCA flexible3 NB > max(all, none) at: 0.05-0.06; 0.08-0.97
+DCA linear3   NB > max(all, none) at: 0.04-0.07; 0.10-0.74; 0.80-0.99
+DCA ahmad     NB > max(all, none) at: 0.06-0.97
+NB at 10/20/30% (flexible, linear3, treat-all):
+   threshold treat_all treat_none flexible3 linear3  ahmad
+10       0.1    0.1669          0    0.1799  0.1689 0.1833
+20       0.2    0.0628          0    0.1260  0.1051 0.1168
+30       0.3   -0.0711          0    0.0905  0.0846 0.0737
+Optimism-corrected NB 10/20/30% (flexible procedure, bootstrap): 0.1747 0.1166 0.0784 
+null device 
+          1 

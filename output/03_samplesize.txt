@@ -1,0 +1,136 @@
+rate=0.002465/day  meanfup=130.26 d  max R2cs=0.7463  R2cs(FULL11)=0.2309  R2cs(Nag 0.15)=0.1119
+
+### R2cs input: Nagelkerke 0.15 (conservative) = 0.1119; parameters = 11
+
+ NB: Assuming 0.05 acceptable difference in apparent & adjusted R-squared 
+ NB: Assuming 0.05 margin of error in estimation of overall risk at time point = 100 
+ NB: Events per Predictor Parameter (EPP) assumes overall event rate = 0.002464824894731437 
+ 
+
+Criteria       Sample size    Shrinkage    Parameter    CS_Rsq    Max_Rsq    Nag_Rsq    EPP
+-----------  -------------  -----------  -----------  --------  ---------  ---------  -----
+Criteria 1             829          0.9           11    0.1119      0.746       0.15   24.2
+Criteria 2             273         0.75           11    0.1119      0.746       0.15   7.97
+Criteria 3*            829          0.9           11    0.1119      0.746       0.15   24.2
+-----------  -------------  -----------  -----------  --------  ---------  ---------  -----
+Final SS               829          0.9           11    0.1119      0.746       0.15   24.2
+
+Minimum sample size required for new model development based on user inputs = 829
+corresponding to 107986.3 person-time** of follow-up, with 267 outcome events
+assuming an overall event rate = 0.002464824894731437 and therefore an EPP = 24.2
+* 95% CI for overall risk = (0.195, 0.241), for true value of 0.218 and sample size n = 829
+(**where time is in the units mean follow-up time was specified in)
+
+
+### R2cs input: Nagelkerke 0.15 (conservative) = 0.1119; parameters = 13
+
+ NB: Assuming 0.05 acceptable difference in apparent & adjusted R-squared 
+ NB: Assuming 0.05 margin of error in estimation of overall risk at time point = 100 
+ NB: Events per Predictor Parameter (EPP) assumes overall event rate = 0.002464824894731437 
+ 
+
+Criteria       Sample size    Shrinkage    Parameter    CS_Rsq    Max_Rsq    Nag_Rsq    EPP
+-----------  -------------  -----------  -----------  --------  ---------  ---------  -----
+Criteria 1             980          0.9           13    0.1119      0.746       0.15   24.2
+Criteria 2             322         0.75           13    0.1119      0.746       0.15   7.95
+Criteria 3*            980          0.9           13    0.1119      0.746       0.15   24.2
+-----------  -------------  -----------  -----------  --------  ---------  ---------  -----
+Final SS               980          0.9           13    0.1119      0.746       0.15   24.2
+
+Minimum sample size required for new model development based on user inputs = 980
+corresponding to 127655.7 person-time** of follow-up, with 315 outcome events
+assuming an overall event rate = 0.002464824894731437 and therefore an EPP = 24.2
+* 95% CI for overall risk = (0.197, 0.239), for true value of 0.218 and sample size n = 980
+(**where time is in the units mean follow-up time was specified in)
+
+
+### R2cs input: Nagelkerke 0.15 (conservative) = 0.1119; parameters = 17
+
+ NB: Assuming 0.05 acceptable difference in apparent & adjusted R-squared 
+ NB: Assuming 0.05 margin of error in estimation of overall risk at time point = 100 
+ NB: Events per Predictor Parameter (EPP) assumes overall event rate = 0.002464824894731437 
+ 
+
+Criteria       Sample size    Shrinkage    Parameter    CS_Rsq    Max_Rsq    Nag_Rsq    EPP
+-----------  -------------  -----------  -----------  --------  ---------  ---------  -----
+Criteria 1            1281          0.9           17    0.1119      0.746       0.15  24.19
+Criteria 2             421         0.75           17    0.1119      0.746       0.15   7.95
+Criteria 3*           1281          0.9           17    0.1119      0.746       0.15  24.19
+-----------  -------------  -----------  -----------  --------  ---------  ---------  -----
+Final SS              1281          0.9           17    0.1119      0.746       0.15  24.19
+
+Minimum sample size required for new model development based on user inputs = 1281
+corresponding to 166864.2 person-time** of follow-up, with 412 outcome events
+assuming an overall event rate = 0.002464824894731437 and therefore an EPP = 24.19
+* 95% CI for overall risk = (0.2, 0.237), for true value of 0.218 and sample size n = 1281
+(**where time is in the units mean follow-up time was specified in)
+
+
+### R2cs input: FULL11 apparent (optimistic) = 0.2309; parameters = 11
+
+ NB: Assuming 0.05 acceptable difference in apparent & adjusted R-squared 
+ NB: Assuming 0.05 margin of error in estimation of overall risk at time point = 100 
+ NB: Events per Predictor Parameter (EPP) assumes overall event rate = 0.002464824894731437 
+ 
+
+Criteria       Sample size    Shrinkage    Parameter    CS_Rsq    Max_Rsq    Nag_Rsq    EPP
+-----------  -------------  -----------  -----------  --------  ---------  ---------  -----
+Criteria 1             372          0.9           11    0.2309      0.746      0.309  10.86
+Criteria 2             254        0.861           11    0.2309      0.746      0.309   7.41
+Criteria 3*            372          0.9           11    0.2309      0.746      0.309  10.86
+-----------  -------------  -----------  -----------  --------  ---------  ---------  -----
+Final SS               372          0.9           11    0.2309      0.746      0.309  10.86
+
+Minimum sample size required for new model development based on user inputs = 372
+corresponding to 48457.1 person-time** of follow-up, with 120 outcome events
+assuming an overall event rate = 0.002464824894731437 and therefore an EPP = 10.86
+* 95% CI for overall risk = (0.183, 0.252), for true value of 0.218 and sample size n = 372
+(**where time is in the units mean follow-up time was specified in)
+
+
+### R2cs input: FULL11 apparent (optimistic) = 0.2309; parameters = 13
+
+ NB: Assuming 0.05 acceptable difference in apparent & adjusted R-squared 
+ NB: Assuming 0.05 margin of error in estimation of overall risk at time point = 100 
+ NB: Events per Predictor Parameter (EPP) assumes overall event rate = 0.002464824894731437 
+ 
+
+Criteria       Sample size    Shrinkage    Parameter    CS_Rsq    Max_Rsq    Nag_Rsq    EPP
+-----------  -------------  -----------  -----------  --------  ---------  ---------  -----
+Criteria 1             439          0.9           13    0.2309      0.746      0.309  10.84
+Criteria 2             300        0.861           13    0.2309      0.746      0.309   7.41
+Criteria 3*            439          0.9           13    0.2309      0.746      0.309  10.84
+-----------  -------------  -----------  -----------  --------  ---------  ---------  -----
+Final SS               439          0.9           13    0.2309      0.746      0.309  10.84
+
+Minimum sample size required for new model development based on user inputs = 439
+corresponding to 57184.5 person-time** of follow-up, with 141 outcome events
+assuming an overall event rate = 0.002464824894731437 and therefore an EPP = 10.84
+* 95% CI for overall risk = (0.186, 0.25), for true value of 0.218 and sample size n = 439
+(**where time is in the units mean follow-up time was specified in)
+
+
+### R2cs input: FULL11 apparent (optimistic) = 0.2309; parameters = 17
+
+ NB: Assuming 0.05 acceptable difference in apparent & adjusted R-squared 
+ NB: Assuming 0.05 margin of error in estimation of overall risk at time point = 100 
+ NB: Events per Predictor Parameter (EPP) assumes overall event rate = 0.002464824894731437 
+ 
+
+Criteria       Sample size    Shrinkage    Parameter    CS_Rsq    Max_Rsq    Nag_Rsq    EPP
+-----------  -------------  -----------  -----------  --------  ---------  ---------  -----
+Criteria 1             574          0.9           17    0.2309      0.746      0.309  10.84
+Criteria 2             392        0.861           17    0.2309      0.746      0.309    7.4
+Criteria 3*            574          0.9           17    0.2309      0.746      0.309  10.84
+-----------  -------------  -----------  -----------  --------  ---------  ---------  -----
+Final SS               574          0.9           17    0.2309      0.746      0.309  10.84
+
+Minimum sample size required for new model development based on user inputs = 574
+corresponding to 74769.8 person-time** of follow-up, with 185 outcome events
+assuming an overall event rate = 0.002464824894731437 and therefore an EPP = 10.84
+* 95% CI for overall risk = (0.19, 0.246), for true value of 0.218 and sample size n = 574
+(**where time is in the units mean follow-up time was specified in)
+
+heuristic shrinkage, df=11: 0.860
+heuristic shrinkage, df=13: 0.834
+events per candidate parameter: 11 -> 8.7; 13 -> 7.4
