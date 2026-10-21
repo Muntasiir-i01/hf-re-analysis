@@ -1,0 +1,76 @@
+Final model (shrinkage 0.886): apparent C 0.752, mean predicted 100-d risk 0.2469, KM 0.2503
+
+== A. Sensitivity of the final model (100 days; refit = same spline terms and shrinkage, refitted in the subset) ==
+                                  analysis   n deaths C_final_model
+                              All patients 299     96         0.752
+ Excluding creatinine 1.18 / 1.83 (n = 19) 280     88         0.750
+                           LVEF < 50% only 239     82         0.766
+ OE_final_model ICI_final_model C_refit refit_vs_final_cor
+          1.013          0.0276   0.752             1.0000
+          1.042          0.0294   0.750             0.9990
+          0.991          0.0371   0.765             0.9934
+ refit_vs_final_median_abs_diff refit_vs_final_max_abs_diff
+                         0.0000                      0.0000
+                         0.0056                      0.0425
+                         0.0157                      0.1450
+
+== B. Proportional hazards, spline model (2 df per variable) ==
+cox.zph, transform = 'km':
+                  chisq df     p
+age               0.118  2 0.943
+ejection_fraction 5.801  2 0.055
+serum_creatinine  3.496  2 0.174
+GLOBAL            7.694  6 0.261
+cox.zph, transform = 'identity' (days):
+                  chisq df     p
+age               0.368  2 0.832
+ejection_fraction 6.934  2 0.031
+serum_creatinine  4.365  2 0.113
+GLOBAL            9.191  6 0.163
+Administratively censored at 100 days (deaths = 72), transform = 'km':
+                  chisq df    p
+age               0.125  2 0.94
+ejection_fraction 2.516  2 0.28
+serum_creatinine  0.412  2 0.81
+GLOBAL            3.093  6 0.80
+
+== C. Influence, spline model: obs with any |dfbetas| > 2/sqrt(n) (0.116): 48 ; max |dfbetas| = 0.377 ==
+ row age_s1 age_s2  ef_s1  ef_s2  sc_s1  sc_s2 time DEATH_EVENT age
+ 211 -0.131  0.072  0.377 -0.286  0.249 -0.231  188           0  70
+  48  0.125 -0.131  0.079 -0.109 -0.335  0.330   40           1  60
+ 283  0.297 -0.243 -0.085  0.116 -0.083  0.060  250           0  42
+ 221 -0.079  0.028  0.286 -0.218 -0.124  0.132  198           1  73
+ 187 -0.041  0.027  0.026  0.003 -0.271  0.262  172           1  50
+ ejection_fraction serum_creatinine
+                17             1.00
+                38             0.60
+                30             3.80
+                20             1.83
+                50             0.60
+Without the 5 most influential patients: predicted 100-d risk changes by median 0.0118, 90th pct 0.0359, max 0.0897 (absolute)
+Deviance residuals: |r| > 2: 15 ; |r| > 3: 1 ; max r = 3.232
+
+== D. 200 days (exploratory), final model, apparent: n at risk 78; KM risk 0.369; mean predicted 0.359; O/E 1.029; IPA 0.290; ICI 0.039 ==
+
+== E. Linear-vs-spline choice repeated in each replicate: spline form chosen in 96.3% of 1000 replicates ==
+ metric apparent optimism_spline_only corrected_spline_only
+      C    0.752                0.020                 0.732
+  slope    1.000                0.114                 0.886
+     OE    1.037               -0.013                 1.050
+  Brier    0.150               -0.010                 0.159
+    IPA    0.203                0.047                 0.155
+    ICI    0.021               -0.012                 0.033
+   NB10    0.180                0.005                 0.175
+   NB20    0.126                0.009                 0.117
+   NB30    0.087                0.009                 0.078
+ optimism_with_choice corrected_with_choice
+                0.020                 0.732
+                0.116                 0.884
+               -0.014                 1.051
+               -0.010                 0.159
+                0.048                 0.155
+               -0.012                 0.033
+                0.005                 0.175
+                0.009                 0.116
+                0.009                 0.078
+Note: the choice between ORIG and BE11 selection rules is not part of this meta-procedure.

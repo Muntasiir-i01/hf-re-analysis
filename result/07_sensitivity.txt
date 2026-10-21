@@ -1,0 +1,195 @@
+== S0 reference: full data ==
+
+-- Primary (all 299): n=299, deaths=96 --
+M3  C = 0.717 
+                     HR    lo    hi p
+age               1.045 1.027 1.064 0
+ejection_fraction 0.952 0.933 0.971 0
+serum_creatinine  1.430 1.251 1.635 0
+M4  C = 0.729 
+                       HR    lo    hi     p
+age                 1.045 1.027 1.064 0.000
+ejection_fraction   0.952 0.933 0.970 0.000
+serum_creatinine    1.415 1.241 1.612 0.000
+high_blood_pressure 1.602 1.059 2.424 0.026
+BE11 selects: age + ejection_fraction + high_blood_pressure + serum_creatinine  | ORIG selects: age + ejection_fraction + serum_creatinine 
+
+== S1: exclude 19 serum-creatinine placeholder rows (1.18 / 1.83) ==
+
+-- S1: n=280, deaths=88 --
+M3  C = 0.709 
+                     HR    lo    hi p
+age               1.043 1.024 1.062 0
+ejection_fraction 0.954 0.935 0.974 0
+serum_creatinine  1.411 1.233 1.615 0
+M4  C = 0.72 
+                       HR    lo    hi     p
+age                 1.042 1.023 1.062 0.000
+ejection_fraction   0.954 0.935 0.974 0.000
+serum_creatinine    1.398 1.225 1.596 0.000
+high_blood_pressure 1.491 0.970 2.293 0.069
+BE11 selects: age + ejection_fraction + serum_creatinine  | ORIG selects: age + ejection_fraction + serum_creatinine 
+
+== S3: LVEF < 50% only ==
+
+-- S3: n=239, deaths=82 --
+M3  C = 0.747 
+                     HR    lo    hi p
+age               1.047 1.027 1.068 0
+ejection_fraction 0.919 0.892 0.946 0
+serum_creatinine  1.385 1.165 1.647 0
+M4  C = 0.764 
+                       HR    lo    hi     p
+age                 1.047 1.027 1.068 0.000
+ejection_fraction   0.921 0.895 0.949 0.000
+serum_creatinine    1.378 1.163 1.633 0.000
+high_blood_pressure 1.824 1.166 2.855 0.009
+BE11 selects: age + ejection_fraction + high_blood_pressure + serum_creatinine  | ORIG selects: age + ejection_fraction + serum_creatinine 
+
+== S2: placeholders set to missing, multiple imputation (m = 20, PMM; event + Nelson-Aalen) ==
+               term    HR    lo    hi     p
+1               age 1.044 1.025 1.063 0e+00
+2 ejection_fraction 0.952 0.933 0.973 0e+00
+3  serum_creatinine 1.363 1.155 1.609 5e-04
+                 term    HR    lo    hi      p
+1                 age 1.044 1.025 1.063 0.0000
+2   ejection_fraction 0.952 0.932 0.971 0.0000
+3    serum_creatinine 1.355 1.161 1.581 0.0002
+4 high_blood_pressure 1.613 1.053 2.471 0.0286
+
+== S4: functional form — restricted cubic splines (3 knots) ==
+                Wald Statistics          Response: Surv(time, DEATH_EVENT) 
+
+ Factor            Chi-Square d.f. P     
+ age               32.71      2    <.0001
+  Nonlinear         6.05      1    0.0139
+ ejection_fraction 33.94      2    <.0001
+  Nonlinear        12.40      1    0.0004
+ serum_creatinine  16.83      2    0.0002
+  Nonlinear         4.39      1    0.0361
+ TOTAL NONLINEAR   21.65      3    0.0001
+ TOTAL             91.85      6    <.0001
+AIC linear 957.9 vs RCS 943.3
+                Wald Statistics          Response: Surv(time, DEATH_EVENT) 
+
+ Factor              Chi-Square d.f. P     
+ age                 31.85      2    <.0001
+  Nonlinear           5.65      1    0.0174
+ ejection_fraction   31.92      2    <.0001
+  Nonlinear          10.40      1    0.0013
+ serum_creatinine    16.99      2    0.0002
+  Nonlinear           5.48      1    0.0192
+ high_blood_pressure  4.45      1    0.0348
+ TOTAL NONLINEAR     20.64      3    0.0001
+ TOTAL               96.89      7    <.0001
+AIC linear 955.1 vs RCS 941.0
+M3 with log(SC): AIC 955.7 vs linear SC 957.9; C 0.720
+
+== S5: influence diagnostics ==
+age+ejection_fraction+serum_creatinine: obs with any |dfbetas| > 2/sqrt(n) (0.116): 46 ; max |dfbetas| = 0.709
+    row    age ejection_fraction serum_creatinine time DEATH_EVENT age
+229 229  0.006             0.315           -0.709  207           0  65
+290 290 -0.328            -0.040            0.100  256           0  90
+9     9 -0.046             0.327           -0.073   10           1  65
+8     8 -0.086             0.281           -0.095   10           1  60
+45   45 -0.067             0.275           -0.060   33           1  60
+    ejection_fraction serum_creatinine
+229                25              5.0
+290                38              0.9
+9                  65              1.5
+8                  60              1.1
+45                 60              1.1
+HRs without 5 most influential obs:
+                     HR    lo    hi p
+age               1.050 1.031 1.070 0
+ejection_fraction 0.940 0.920 0.959 0
+serum_creatinine  1.539 1.341 1.766 0
+deviance residuals: |r|>=2: 17 ; |r|>=3: 1 ; max r = 3.105
+age+ejection_fraction+serum_creatinine+high_blood_pressure: obs with any |dfbetas| > 2/sqrt(n) (0.116): 47 ; max |dfbetas| = 0.595
+    row    age ejection_fraction serum_creatinine high_blood_pressure time
+229 229  0.014             0.259           -0.595               0.244  207
+9     9 -0.046             0.327           -0.073              -0.114   10
+290 290 -0.293            -0.038            0.085               0.084  256
+211 211 -0.105             0.289            0.091              -0.232  188
+8     8 -0.086             0.282           -0.093              -0.111   10
+    DEATH_EVENT age ejection_fraction serum_creatinine high_blood_pressure
+229           0  65                25              5.0                   0
+9             1  65                65              1.5                   0
+290           0  90                38              0.9                   0
+211           0  70                17              1.0                   1
+8             1  60                60              1.1                   0
+HRs without 5 most influential obs:
+                       HR    lo    hi     p
+age                 1.051 1.032 1.070 0.000
+ejection_fraction   0.940 0.920 0.959 0.000
+serum_creatinine    1.484 1.293 1.703 0.000
+high_blood_pressure 1.634 1.071 2.494 0.023
+deviance residuals: |r|>=2: 15 ; |r|>=3: 1 ; max r = 3.173
+
+Fig S2 counts (strictly outside the reference lines):
+A. Linear 3-variable (submitted): |r| > 2: 17 (5.7%) ; |r| > 3: 1 ; max r = 3.105 ; min r = -2.520
+B. Flexible 3-variable (final, unshrunk fit): |r| > 2: 15 (5.0%) ; |r| > 3: 1 ; max r = 3.232 ; min r = -2.017
+
+== S6: proportional hazards ==
+cox.zph, transform = 'km' (default):
+                  chisq df     p
+age               0.416  1 0.519
+ejection_fraction 3.901  1 0.048
+serum_creatinine  1.062  1 0.303
+GLOBAL            5.438  3 0.142
+cox.zph, transform = 'identity' (days):
+                  chisq df     p
+age               0.612  1 0.434
+ejection_fraction 4.039  1 0.044
+serum_creatinine  1.322  1 0.250
+GLOBAL            5.883  3 0.117
+cox.zph, transform = 'km' (default):
+                    chisq df     p
+age                 0.271  1 0.603
+ejection_fraction   4.394  1 0.036
+serum_creatinine    1.289  1 0.256
+high_blood_pressure 0.034  1 0.854
+GLOBAL              6.304  4 0.178
+cox.zph, transform = 'identity' (days):
+                    chisq df     p
+age                 0.462  1 0.497
+ejection_fraction   4.483  1 0.034
+serum_creatinine    1.491  1 0.222
+high_blood_pressure 0.129  1 0.720
+GLOBAL              6.713  4 0.152
+LVEF x log(time):
+                         coef exp(coef) se(coef)       z Pr(>|z|)
+age                    0.0444    1.0454   0.0090  4.9388   0.0000
+serum_creatinine       0.3535    1.4241   0.0689  5.1345   0.0000
+ejection_fraction      0.0111    1.0112   0.0386  0.2884   0.7730
+tt(ejection_fraction) -0.0162    0.9839   0.0103 -1.5835   0.1133
+
+0-100-day administratively censored data: deaths = 72
+C = 0.707 
+                     HR    lo    hi p
+age               1.047 1.027 1.068 0
+ejection_fraction 0.958 0.937 0.980 0
+serum_creatinine  1.389 1.189 1.622 0
+                    chisq df    p
+age               0.00395  1 0.95
+ejection_fraction 1.84393  1 0.17
+serum_creatinine  0.16104  1 0.69
+GLOBAL            2.10755  3 0.55
+C = 0.718 
+                       HR    lo    hi     p
+age                 1.047 1.027 1.068 0.000
+ejection_fraction   0.958 0.937 0.979 0.000
+serum_creatinine    1.372 1.180 1.597 0.000
+high_blood_pressure 1.649 1.033 2.633 0.036
+                      chisq df    p
+age                 0.00348  1 0.95
+ejection_fraction   2.05431  1 0.15
+serum_creatinine    0.30061  1 0.58
+high_blood_pressure 0.00980  1 0.92
+GLOBAL              2.58110  4 0.63
+null device 
+          1 
+
+== S7: 200-day exploratory performance (apparent, final shrunken models) ==
+BE11: n at risk 200 d = 78; KM risk = 0.369; mean predicted = 0.366; O/E = 1.009; IPA = 0.239; ICI = 0.020
+ORIG: n at risk 200 d = 78; KM risk = 0.369; mean predicted = 0.360; O/E = 1.026; IPA = 0.206; ICI = 0.014
