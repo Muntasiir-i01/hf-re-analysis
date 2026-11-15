@@ -1,0 +1,80 @@
+Final model terms: age_s1 age_s2 ef_s1 ef_s2 high_blood_pressure sc_s1 sc_s2 
+Final model (shrinkage 0.846): apparent C 0.758, mean predicted 100-d risk 0.2492, KM 0.2503
+
+== A. Sensitivity of the final model (100 days; refit = same spline terms and shrinkage, refitted in the subset) ==
+                                  analysis   n deaths C_final_model
+                              All patients 299     96         0.758
+ Excluding creatinine 1.18 / 1.83 (n = 19) 280     88         0.755
+                           LVEF < 50% only 239     82         0.776
+ OE_final_model ICI_final_model C_refit refit_vs_final_cor
+          1.004          0.0319   0.758             1.0000
+          1.031          0.0330   0.755             0.9983
+          0.984          0.0461   0.777             0.9945
+ refit_vs_final_median_abs_diff refit_vs_final_max_abs_diff
+                         0.0000                      0.0000
+                         0.0080                      0.0468
+                         0.0144                      0.1017
+
+== B. Proportional hazards, final model (2 df per spline variable) ==
+cox.zph, transform = 'km':
+                    chisq df     p
+age                 0.110  2 0.947
+ejection_fraction   6.147  2 0.046
+high_blood_pressure 0.133  1 0.716
+serum_creatinine    3.763  2 0.152
+GLOBAL              8.253  7 0.311
+cox.zph, transform = 'identity' (days):
+                    chisq df     p
+age                 0.386  2 0.825
+ejection_fraction   7.345  2 0.025
+high_blood_pressure 0.265  1 0.607
+serum_creatinine    4.663  2 0.097
+GLOBAL              9.938  7 0.192
+Administratively censored at 100 days (deaths = 72), transform = 'km':
+                     chisq df    p
+age                 0.2074  2 0.90
+ejection_fraction   2.5555  2 0.28
+high_blood_pressure 0.0353  1 0.85
+serum_creatinine    0.4263  2 0.81
+GLOBAL              3.3468  7 0.85
+
+== C. Influence, final model: obs with any |dfbetas| > 2/sqrt(n) (0.116): 54 ; max |dfbetas| = 0.445 ==
+ row age_s1 age_s2  ef_s1  ef_s2 high_blood_pressure  sc_s1  sc_s2 time
+ 211 -0.169  0.091  0.445 -0.328              -0.198  0.280 -0.256  188
+  48  0.112 -0.120  0.094 -0.126               0.099 -0.319  0.313   40
+  76  0.076 -0.060 -0.183  0.112              -0.111 -0.290  0.283   73
+ 187 -0.058  0.042  0.016  0.010              -0.107 -0.287  0.279  172
+   9  0.088 -0.111 -0.094  0.283              -0.106  0.153 -0.174   10
+ DEATH_EVENT age ejection_fraction serum_creatinine high_blood_pressure
+           0  70                17              1.0                   1
+           1  60                38              0.6                   1
+           1  60                20              0.7                   0
+           1  50                50              0.6                   0
+           1  65                65              1.5                   0
+Without the 5 most influential patients: predicted 100-d risk changes by median 0.0126, 90th pct 0.0223, max 0.0520 (absolute)
+Deviance residuals: |r| > 2: 16 ; |r| > 3: 1 ; max r = 3.282
+
+== D. 200 days (exploratory), final model, apparent: n at risk 78; KM risk 0.369; mean predicted 0.364; O/E 1.013; IPA 0.314; ICI 0.045 ==
+
+== E. Linear-vs-spline choice repeated in each replicate: spline form chosen in 95.7% of 1000 replicates ==
+ metric apparent optimism_spline_only corrected_spline_only
+      C    0.758                0.029                 0.730
+  slope    1.000                0.154                 0.846
+     OE    1.037               -0.015                 1.052
+  Brier    0.148               -0.013                 0.161
+    IPA    0.211                0.066                 0.145
+    ICI    0.021               -0.015                 0.036
+   NB10    0.178                0.007                 0.171
+   NB20    0.124                0.013                 0.111
+   NB30    0.092                0.014                 0.078
+ optimism_with_choice corrected_with_choice
+                0.029                 0.729
+                0.156                 0.844
+               -0.015                 1.052
+               -0.013                 0.161
+                0.067                 0.144
+               -0.015                 0.037
+                0.007                 0.171
+                0.013                 0.111
+                0.014                 0.078
+Note: selection uses BE11, the algorithm pre-specified in the SAP; no choice between selection rules is involved.

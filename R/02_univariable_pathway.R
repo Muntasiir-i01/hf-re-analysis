@@ -49,11 +49,16 @@ trace_be <- function(vars, max_vars = Inf) {
     vars <- setdiff(vars, names(which.max(p))) }
   names(coef(f)) }
 cat("BE11 (all 11 candidates):\n"); sel_be11 <- trace_be(CANDS); cat("  -> selected:", sel_be11, "\n")
-cat("ORIG rules (continuous screen + anaemia forced, binary excluded, EPV>=20):\n")
-p_uni <- sapply(CONT, function(v) wald_p(fitcox(v, d))); print(round(p_uni, 4))
-sel_orig <- trace_be(union(CONT[p_uni < 0.05], "anaemia"), max_vars = floor(96 / 20)); cat("  -> selected:", sel_orig, "\n")
-cat("CHECK 7: ORIG reproduces submitted 3-variable model:", setequal(sel_orig, paths[[3]]),
+cat("ORIG = reconstruction of the submitted procedure (original script not retained):\n")
+cat("  univariable screen of all 11 candidates (p < 0.05), + anaemia, - high blood pressure, then backward elimination\n")
+p_uni <- sapply(CANDS, function(v) unname(wald_p(fitcox(v, d)))); print(round(p_uni, 4))
+cat("  passed the screen:", CANDS[p_uni < 0.05], "\n")
+start_orig <- orig_start(d); cat("  starting set:", start_orig, "\n")
+sel_orig <- trace_be(start_orig); cat("  -> selected:", sel_orig, "\n")
+ok7 <- setequal(start_orig, paths[[1]]) && setequal(sel_orig, paths[[3]])
+cat("CHECK 7: ORIG reproduces the submitted 5-variable starting model and 3-variable final model:", ok7,
     "| dev_ORIG():", paste(dev_ORIG(d)$vars, collapse = "+"), "| dev_BE11():", paste(dev_BE11(d)$vars, collapse = "+"), "\n")
+stopifnot(ok7)
 
 cat("\n== AHMAD reconstruction (two SC codings) ==\n")
 ahmad_target <- c(age = 0.0462, high_blood_pressure = 0.5043, sc = 0.8051, serum_sodium = -0.0658,

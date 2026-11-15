@@ -1,6 +1,7 @@
-# 09_calibration_h2h.R — reviewer 2 follow-ups for the final flexible model:
-# (1) optimism-corrected smooth calibration curve at 100 days (bootstrap, full ORIG_rcs procedure),
-# (2) paired head-to-head of the flexible procedure (ORIG_rcs) against AHMAD and FULL11,
+# 09_calibration_h2h.R — reviewer 2 follow-ups for the final model (FINAL_PROC = BE11 selection -> spline refit):
+# (1) optimism-corrected smooth calibration curve at 100 days (bootstrap, full procedure),
+# (2) paired head-to-head of the final procedure against AHMAD, FULL11, its linear form and the simplified
+#     3-variable alternative (SIMPLE_PROC),
 # (3) calibration by quintile of predicted risk with baseline n and n at risk shown separately.
 # Reads output/bootstrap_B1000.rds (04), output/bootstrap_rcs_B1000.rds (06), output/final_flexible_model.rds (08).
 source("R/00_functions.R"); source("R/00_splines.R")
@@ -30,10 +31,15 @@ paired <- function(a, res_a, app_a, b, res_b, app_b) {
   lo["slope"] <- quantile(rc, 0.025, na.rm = TRUE); hi["slope"] <- quantile(rc, 0.975, na.rm = TRUE)
   data.frame(comparison = paste(a, "minus", b), metric = M, diff = appd - optd, lo = lo, hi = hi, row.names = NULL)
 }
-h2h <- rbind(paired("AHMAD", bt$res, bt$apparent$AHMAD, "ORIG_rcs", rb$res, rb$apparent$ORIG_rcs),
-             paired("FULL11", bt$res, bt$apparent$FULL11, "ORIG_rcs", rb$res, rb$apparent$ORIG_rcs))
+fa <- rb$apparent[[FINAL_PROC]]
+h2h <- rbind(paired("AHMAD", bt$res, bt$apparent$AHMAD, FINAL_PROC, rb$res, fa),
+             paired("FULL11", bt$res, bt$apparent$FULL11, FINAL_PROC, rb$res, fa),
+             paired(LINEAR_OF[[FINAL_PROC]], bt$res, bt$apparent[[LINEAR_OF[[FINAL_PROC]]]], FINAL_PROC, rb$res, fa),
+             paired(SIMPLE_PROC, rb$res, rb$apparent[[SIMPLE_PROC]], FINAL_PROC, rb$res, fa),
+             paired("AHMAD", bt$res, bt$apparent$AHMAD, SIMPLE_PROC, rb$res, rb$apparent[[SIMPLE_PROC]]),
+             paired("FULL11", bt$res, bt$apparent$FULL11, SIMPLE_PROC, rb$res, rb$apparent[[SIMPLE_PROC]]))
 write.csv(h2h, "output/T6b_head_to_head_flexible.csv", row.names = FALSE)
-cat("\n== Paired optimism-corrected differences vs flexible 3-variable procedure (ORIG_rcs), 100 days ==\n")
+cat("\n== Paired optimism-corrected differences vs the final procedure (", FINAL_PROC, ") and the simplified alternative (", SIMPLE_PROC, "), 100 days ==\n")
 print(transform(h2h, diff = round(diff, 3), lo = round(lo, 3), hi = round(hi, 3)), row.names = FALSE)
 
 # ---- (1) optimism-corrected smooth calibration curve ----
@@ -48,13 +54,13 @@ cal_curve <- function(risk, dat, x, t = T_PRI) {
   nb <- rcspline.eval(cll(x), knots = k, inclx = TRUE)
   1 - as.numeric(summary(survfit(cf, newdata = data.frame(z1 = nb[, 1], z2 = nb[, 2]), se.fit = FALSE), times = t, extend = TRUE)$surv)
 }
-APP  <- rb$apparent$ORIG_rcs$model                       # flexible 3-variable procedure, unshrunk
+APP  <- rb$apparent[[FINAL_PROC]]$model                  # final procedure, unshrunk
 r_app <- risk_at(APP, d)
 stopifnot(max(abs(cal_curve(r_app, d, r_app) - smooth_cal(r_app, d)$obs)) < 1e-8)
 cat("\ncal_curve() reproduces smooth_cal() at the apparent predictions: PASS\n")
 grid <- seq(quantile(r_app, 0.01), quantile(r_app, 0.99), length.out = 60)
 x_eval <- c(grid, r_app)
-dev_flex <- dev_sel_rcs(dev_ORIG, "ORIG_rcs")
+dev_flex <- dev_sel_rcs(SELECTOR[[FINAL_PROC]], FINAL_PROC)
 opt_rep <- function(b) {
   db <- d[IDX[, b], ]
   m <- tryCatch(dev_flex(db), error = function(e) NULL); if (is.null(m)) return(rep(NA_real_, length(x_eval)))
@@ -71,9 +77,9 @@ curve <- data.frame(pred = grid, apparent = app_x[ig], optimism = mopt[ig], corr
 write.csv(curve, "output/TS5_calibration_curve_corrected.csv", row.names = FALSE)
 ici_app <- mean(abs(app_x[ip] - r_app)); ici_cor <- mean(abs(cor_x[ip] - r_app))
 cat(sprintf("ICI at the observed predictions: apparent %.4f, optimism-corrected %.4f\n", ici_app, ici_cor))
-cat(sprintf("(TS4 bootstrap-corrected ICI for ORIG_rcs, a different estimator: %.4f)\n",
-            rb$apparent$ORIG_rcs$perf[["ICI"]] - mean(grab(rb$res, "ORIG_rcs", "boot")[, "ICI"] - grab(rb$res, "ORIG_rcs", "orig")[, "ICI"], na.rm = TRUE)))
-cat("\nCurve at selected predicted risks (unshrunk flexible procedure):\n")
+cat(sprintf("(TS4 bootstrap-corrected ICI for %s, a different estimator: %.4f)\n", FINAL_PROC,
+            fa$perf[["ICI"]] - mean(grab(rb$res, FINAL_PROC, "boot")[, "ICI"] - grab(rb$res, FINAL_PROC, "orig")[, "ICI"], na.rm = TRUE)))
+cat("\nCurve at selected predicted risks (final procedure before shrinkage). corrected_lo/hi = corrected curve -/+ the\n2.5-97.5th percentile spread of the replicate optimism: variability of the correction, NOT a confidence interval for the curve.\n")
 sel <- sapply(c(0.1, 0.2, 0.3, 0.5, 0.7), function(p) which.min(abs(grid - p)))
 print(round(curve[sel, ], 3), row.names = FALSE)
 
@@ -92,8 +98,8 @@ p <- ggplot(cl, aes(pred, obs, colour = curve, linetype = curve)) + geom_abline(
   scale_linetype_manual(values = c("Apparent (unshrunk)" = 1, "Optimism-corrected (unshrunk)" = 1, "Final shrunken model (apparent)" = 3)) +
   coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
   labs(x = "Predicted 100-day mortality risk", y = "Observed 100-day risk (smoothed)", colour = NULL, linetype = NULL,
-       title = "Calibration at 100 days: flexible 3-variable model",
-       subtitle = sprintf("Bootstrap optimism correction (B = %d, full procedure).\nBand: 95%% bootstrap percentile. ICI apparent %.3f, corrected %.3f", B, ici_app, ici_cor)) +
+       title = "Calibration at 100 days: final model",
+       subtitle = sprintf("Bootstrap optimism correction (B = %d, full procedure).\nBand: spread of replicate optimism (not a confidence interval).\nICI apparent %.3f, corrected %.3f", B, ici_app, ici_cor)) +
   guides(colour = guide_legend(nrow = 2), linetype = guide_legend(nrow = 2)) + th
 ggsave("output/Fig_calibration_corrected.png", p, width = 6.4, height = 7, dpi = 300)
 

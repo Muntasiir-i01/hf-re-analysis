@@ -24,3 +24,33 @@ dev_sel_rcs <- function(selector, label) function(dat) {   # selection on linear
 }
 
 V3R <- spl_cols(c("age", "ejection_fraction", "serum_creatinine"))
+
+# Final model (SAP §12 A5): BE11 selection (the pre-specified primary algorithm) -> spline refit -> uniform shrinkage.
+# Simplified alternative: reconstructed submitted procedure (ORIG) -> spline refit.
+FINAL_PROC  <- "BE11_rcs"
+SIMPLE_PROC <- "ORIG_rcs"
+SELECTOR    <- list(BE11_rcs = dev_BE11, ORIG_rcs = dev_ORIG)
+LINEAR_OF   <- c(BE11_rcs = "BE11", ORIG_rcs = "ORIG")      # matching linear procedure in 04
+
+# Explicit restricted cubic spline term (Hmisc::rcspline.eval, norm = 2) and spline columns for new patients
+rcs_term <- function(x, k) {
+  p3 <- function(z) pmax(z, 0)^3
+  (p3(x - k[1]) - p3(x - k[2]) * (k[3] - k[1]) / (k[3] - k[2]) + p3(x - k[3]) * (k[2] - k[1]) / (k[3] - k[2])) / (k[3] - k[1])^2
+}
+prep_new <- function(dat, knots) {          # only the spline variables present in dat
+  for (v in intersect(names(SPL), names(dat))) {
+    dat[[paste0(SPL[[v]], "1")]] <- dat[[v]]; dat[[paste0(SPL[[v]], "2")]] <- rcs_term(dat[[v]], knots[[v]])
+  }
+  dat
+}
+
+# Shrunken model for a selection-then-spline procedure: full-data fit, coefficients multiplied by the full-process
+# optimism-corrected calibration slope of that procedure, baseline cumulative hazard re-estimated.
+M_ALL <- c("C", "slope", "OE", "Brier", "IPA", "ICI", "NB10", "NB20", "NB30")
+grab_proc <- function(res, p, what) t(sapply(res, function(r) if (is.null(r[[p]])) rep(NA_real_, length(M_ALL)) else r[[p]][[what]][M_ALL]))
+shrunk_model <- function(proc, rb, dat) {
+  m <- rb$apparent[[proc]]$model
+  s <- 1 - mean(grab_proc(rb$res, proc, "boot")[, "slope"] - grab_proc(rb$res, proc, "orig")[, "slope"], na.rm = TRUE)
+  list(label = paste0(proc, "_shrunk"), vars = m$vars, beta_unshrunk = m$beta, beta = s * m$beta,
+       logH0 = baseline_S0(s * lp_of(m, dat), dat), shrink = s, knots = rb$knots)
+}

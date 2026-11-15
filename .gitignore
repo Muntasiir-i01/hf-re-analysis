@@ -48,3 +48,10 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+
+# analysis: large or regenerated files (run ./run_all.sh)
+output/*.rds
+output/boot_chunks/
+output/*.log
+output/ss_inputs.json
+Rplots.pdf

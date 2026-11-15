@@ -45,14 +45,15 @@ for (spec in list(M3 = "rcs(age,3) + rcs(ejection_fraction,3) + rcs(serum_creati
 }
 f_log <- fitcox(c("age", "ejection_fraction", "lsc"), transform(d, lsc = log(serum_creatinine)))
 cat(sprintf("M3 with log(SC): AIC %.1f vs linear SC %.1f; C %.3f\n", AIC(f_log), AIC(fitcox(V3, d)), cidx(f_log)))
-f_rcs3 <- cph(Surv(time, DEATH_EVENT) ~ rcs(age, 3) + rcs(ejection_fraction, 3) + rcs(serum_creatinine, 3), data = d, x = TRUE, y = TRUE)
+# partial effects in the final model's specification (splines for age, LVEF, SC; adjusted for high blood pressure)
+f_rcs3 <- cph(Surv(time, DEATH_EVENT) ~ rcs(age, 3) + rcs(ejection_fraction, 3) + rcs(serum_creatinine, 3) + high_blood_pressure, data = d, x = TRUE, y = TRUE)
 pe <- rbind(cbind(var = "Age (years)", as.data.frame(Predict(f_rcs3, age, ref.zero = TRUE))[, c("age", "yhat", "lower", "upper")] |> setNames(c("x", "yhat", "lower", "upper"))),
             cbind(var = "LVEF (%)", as.data.frame(Predict(f_rcs3, ejection_fraction, ref.zero = TRUE))[, c("ejection_fraction", "yhat", "lower", "upper")] |> setNames(c("x", "yhat", "lower", "upper"))),
             cbind(var = "Serum creatinine (mg/dL)", as.data.frame(Predict(f_rcs3, serum_creatinine, ref.zero = TRUE))[, c("serum_creatinine", "yhat", "lower", "upper")] |> setNames(c("x", "yhat", "lower", "upper"))))
 p <- ggplot(pe, aes(x, yhat)) + geom_ribbon(aes(ymin = lower, ymax = upper), fill = "#2a78d6", alpha = 0.15) +
   geom_line(colour = "#2a78d6", linewidth = 1) + geom_hline(yintercept = 0, linetype = 2, colour = "grey60") +
   facet_wrap(~var, scales = "free_x") + labs(x = NULL, y = "Log relative hazard (95% CI)",
-  title = "Restricted cubic splines (3 knots) — 3-variable model") + theme_minimal(base_size = 11) + theme(panel.grid.minor = element_blank())
+  title = "Restricted cubic splines (3 knots): final model, adjusted for high blood pressure") + theme_minimal(base_size = 11) + theme(panel.grid.minor = element_blank())
 ggsave("output/FigS_rcs_partial_effects.png", p, width = 9, height = 3.6, dpi = 300)
 
 cat("\n== S5: influence diagnostics ==\n")
@@ -66,13 +67,13 @@ for (v in list(M3 = V3, M4 = V4)) {
   cat(sprintf("deviance residuals: |r|>=2: %d ; |r|>=3: %d ; max r = %.3f\n", sum(abs(dev) >= 2), sum(abs(dev) >= 3), max(dev)))
 }
 
-# Fig S2 (revised): deviance residuals against follow-up time, submitted linear model and final flexible model
+# Fig S2 (revised): deviance residuals against follow-up time, submitted linear model and final model
 dfl <- prep_rcs(d, spline_knots(d))
 dev_df <- rbind(
   data.frame(model = "A. Linear 3-variable (submitted)", time = d$time, event = d$DEATH_EVENT,
              r = residuals(fitcox(V3, d), type = "deviance")),
-  data.frame(model = "B. Flexible 3-variable (final, unshrunk fit)", time = d$time, event = d$DEATH_EVENT,
-             r = residuals(fitcox(V3R, dfl), type = "deviance")))
+  data.frame(model = "B. Final model (splines + high blood pressure, unshrunk fit)", time = d$time, event = d$DEATH_EVENT,
+             r = residuals(fitcox(spl_cols(SELECTOR[[FINAL_PROC]](d)$vars), dfl), type = "deviance")))
 cat("\nFig S2 counts (strictly outside the reference lines):\n")
 for (m in unique(dev_df$model)) { r <- dev_df$r[dev_df$model == m]
   cat(sprintf("%s: |r| > 2: %d (%.1f%%) ; |r| > 3: %d ; max r = %.3f ; min r = %.3f\n",

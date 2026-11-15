@@ -90,10 +90,19 @@ dev_BE11 <- function(dat) {               # primary: backward elimination from a
   f <- backward(CANDS, dat); make_model(names(coef(f)), coef(f), dat, "BE11")
 }
 
-dev_ORIG <- function(dat) {               # submitted-manuscript rules, coded
-  p_uni <- sapply(CONT, function(v) wald_p(fitcox(v, dat)))
-  keep  <- union(CONT[p_uni < 0.05], "anaemia")       # anaemia forced; binary candidates excluded
-  f <- backward(keep, dat, max_vars = floor(sum(dat$DEATH_EVENT) / 20))  # EPV >= 20 rule
+# ORIG: RECONSTRUCTION of the development procedure of the submitted manuscript. The original screening script was
+# not retained; the rules below are re-implemented from the description in the submitted manuscript and reproduce
+# its univariable estimates and its final model in the full data (R/02, CHECK 2 and CHECK 7):
+#   1. univariable Cox model for each of the 11 candidates; keep those with p < 0.05
+#   2. add anaemia (retained on the clinical rationale given in the submission)
+#   3. drop high blood pressure (excluded on the rationale given in the submission)
+#   4. backward elimination on multivariable Wald p < 0.05
+orig_start <- function(dat) {
+  p_uni <- sapply(CANDS, function(v) unname(wald_p(fitcox(v, dat))))
+  setdiff(union(CANDS[p_uni < 0.05], "anaemia"), "high_blood_pressure")
+}
+dev_ORIG <- function(dat) {
+  f <- backward(orig_start(dat), dat)
   make_model(names(coef(f)), coef(f), dat, "ORIG")
 }
 

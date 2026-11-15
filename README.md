@@ -1,44 +1,78 @@
-<<<<<<< HEAD
 # Revision analysis — parsimonious redevelopment of the Ahmad et al. (2017) heart-failure mortality model
 
-Data: UCI Heart Failure Clinical Records (CC BY 4.0, DOI 10.24432/C5Z89R), `data/heart_failure_clinical_records_dataset.csv`.
-Plan: `SAP.md` (locked 2026-10-11; amendments after locking in §11). Reproduce everything: `./run_all.sh`.
+Code, data, analysis plan and results for the revised manuscript.
 
-Software (current results): R 4.6.0; survival 3.8.6, rms 8.1.1, riskRegression 2026.3.11, glmnet 5.1, mice 3.19.0,
-Hmisc 5.3.0, survminer 0.5.2, ggplot2 4.0.3, future 1.76.0, future.apply 1.20.2, pmsampsize (R) 1.1.3
-(see `output/sessionInfo.txt`). The 2026-10-11 run used R 4.3.3 / glmnet 4.1-8: model estimates and bootstrap results are
-identical except the ridge/LASSO rows (SAP §11 A2); some tables changed through later fixes (slope intervals in TS4 and
-T6, Table 1 tests) and additions (SAP §11 A3).
-Seed 20261010; bootstrap B = 1000; indices fixed up-front so results do not depend on core count or chunking.
+- **Plan:** `SAP.md` (locked 2026-10-11; amendments after locking are listed in §11 and §12 and are declared in the paper).
+- **Reproduce everything:** `./run_all.sh` (about 40–60 minutes with 2 cores; the two bootstraps are the slow steps).
+- **Final model (SAP §12 A5):** backward elimination from all 11 candidates (the pre-specified primary algorithm, "BE11"),
+  which retains age, LVEF, serum creatinine and high blood pressure; the three continuous variables are then refitted with
+  restricted cubic splines (3 knots), the coefficients are shrunk by the full-process optimism-corrected calibration slope,
+  and the baseline cumulative hazard is re-estimated. Complete specification: `output/T5_model_specification.csv`,
+  `output/T5_knots.csv`, `output/08_final_flexible.txt`.
+- **Simplified alternative:** the same steps starting from the procedure of the submitted manuscript ("ORIG"), which gives a
+  3-variable model (age, LVEF, serum creatinine). It is compared head-to-head with the final model in `output/T6b_head_to_head_flexible.csv`.
+
+## The submitted procedure is a reconstruction
+
+The script used for variable screening in the originally submitted manuscript was not retained. `dev_ORIG()` in
+`R/00_functions.R` re-implements that procedure from its description in the submitted manuscript: univariable Cox screening
+of all 11 candidates (p < 0.05), anaemia added, high blood pressure excluded, then backward elimination (p < 0.05).
+`R/02_univariable_pathway.R` verifies that this reconstruction reproduces the submitted univariable hazard ratios (CHECK 2)
+and the submitted 5-variable starting model and 3-variable final model (CHECK 7).
+
+## Data
+
+`data/heart_failure_clinical_records_dataset.csv` — Heart Failure Clinical Records, 299 patients, 13 columns
+(UCI Machine Learning Repository, DOI 10.24432/C5Z89R, CC BY 4.0). Original source: Ahmad T, Munir A, Bhatti SH, Aftab M,
+Raza MA. Survival analysis of heart failure patients: a case study. PLoS ONE 2017;12(7):e0181001 (S1 Data, CC BY 4.0).
+See `data/README.md` for how the file in this repository was obtained. The bootstrap samples rows by position, so the
+row order of the file must not be changed.
+
+## Software
+
+R with survival, rms, riskRegression, glmnet, Hmisc, mice, ggplot2, survminer, future, future.apply; `pmsampsize`
+(R package, or the Python port used by `py/03_samplesize.py`) for the sample-size criteria. The versions used for the
+results in `output/` are recorded in `output/sessionInfo.txt` and `output/package_versions.csv`, written by
+`R/99_session_info.R` after all packages are loaded. Model estimates and bootstrap results do not depend on the R or
+package version except the ridge/LASSO rows, which depend on the glmnet version (SAP §11 A2).
+Seed 20261010; bootstrap B = 1000; resampling indices are fixed up-front, so results do not depend on the number of cores.
+
+## Scripts
 
 | Script | Produces |
 |---|---|
-| R/00_functions.R | shared definitions: candidates, development procedures, baseline hazard, performance measures |
-| R/00_splines.R | shared restricted-cubic-spline coding (knots, spline columns, selection-then-spline procedures) for 06 and 09 |
+| R/00_functions.R | shared definitions: candidates, development procedures (BE11, reconstructed ORIG, fixed models, ridge/LASSO), baseline hazard, performance measures |
+| R/00_splines.R | restricted-cubic-spline coding (knots, spline columns), selection-then-spline procedures, the choice of final model, shrinkage |
 | R/01_audit_descriptives.R | data audit (TS1), Table 1, KM summaries |
-| R/02_univariable_pathway.R | Table 2, model-development pathway (Table 3), Ahmad reconstruction (TS2), checks 2/4/5/6/7 |
-| R/03_samplesize.R | Riley criteria: official `pmsampsize` (CRAN) if installed + criteria (i)/(ii) by hand; writes `output/ss_inputs.json` for the Python cross-check |
-| py/03_samplesize.py | same, via the official Python port (used where CRAN was unreachable); identical results |
-| R/04_bootstrap.R | full-process optimism bootstrap, 8 procedures |
-| R/05_results.R | Table 4 (performance), selection frequencies (TS3), head-to-head (T6), shrunken linear models, worked examples, risk groups, DCA |
-| R/06_rcs_bootstrap.R | flexible (spline) models incl. selection-then-spline procedures (TS4) |
-| R/07_sensitivity.R | S1-S7 sensitivity analyses |
-| R/08_final_flexible.R | final flexible 3-variable model, formula, worked examples, risk groups, DCA, figures |
-| R/09_calibration_h2h.R | optimism-corrected smooth calibration curve (TS5, figure), paired head-to-head of the flexible model vs AHMAD / FULL11 (T6b), calibration by quintile with baseline n and n at risk (TS6) |
-| R/10_final_model_checks.R | final-model robustness: placeholder / LVEF < 50% subsets (TS7), proportional hazards, influence, 200-day exploratory, optimism including the linear-vs-spline choice (TS8) |
+| R/02_univariable_pathway.R | Table 2, model-development pathway incl. the model with the adjusted hypertension effect (Table 3), backward-elimination traces, Ahmad reconstruction (TS2), centring check and prediction checks |
+| R/03_samplesize.R | Riley et al. criteria: `pmsampsize` (CRAN) if installed, plus criteria (i)/(ii) by hand; writes inputs for the Python cross-check |
+| py/03_samplesize.py | same, via the Python port of pmsampsize (optional) |
+| R/04_bootstrap.R | full-process optimism bootstrap of 8 linear procedures (every step repeated from all 11 candidates in each replicate) |
+| R/05_results.R | performance (T4), selection frequencies (TS3), head-to-head of linear procedures (T6), shrunken linear models, DCA |
+| R/06_rcs_bootstrap.R | full-process bootstrap of the spline models, incl. selection-then-spline procedures (TS4, TS4b) |
+| R/07_sensitivity.R | S1–S7: placeholder values, multiple imputation, LVEF < 50%, functional form, influence, proportional hazards, 200 days |
+| R/08_final_flexible.R | final model and simplified alternative: coefficients, shrinkage, baseline, worked examples, risk groups, DCA, figures |
+| R/09_calibration_h2h.R | optimism-corrected smooth calibration curve (TS5), paired head-to-head vs Ahmad / full model / simplified model (T6b), calibration by quintile with baseline n and n at risk (TS6) |
+| R/10_final_model_checks.R | final-model robustness: subsets (TS7), proportional hazards, influence, 200 days (exploratory), optimism including the linear-vs-spline choice (TS8) |
+| R/99_session_info.R | R and package versions |
 
-Running: `./run_all.sh` works on Linux/macOS and on Windows under Git Bash. Set `RSCRIPT=/path/to/Rscript` if Rscript is not
-on PATH; `BOOT_CORES` sets the number of parallel workers for the bootstraps in 04 and 06 (default 2). Parallelism uses
-`future.apply` with background R sessions, so it works on every platform; results are identical for any number of workers.
-Failed fits and warnings in each bootstrap are counted per procedure: `output/bootstrap_warnings_B1000.csv`,
-`output/bootstrap_rcs_warnings_B1000.csv` (messages in the matching `*_warning_messages_*` files).
+## Running
 
-Walk-through: `HF_revision_step_by_step.Rmd` explains each step, with code, in order (knit with rmarkdown).
-The repository includes the result tables (`output/*.csv`), text summaries (`output/NN_*.txt`), figures and
-`output/sessionInfo.txt`; the bootstrap result files (`.rds`), logs and the knitted HTML are regenerated by `./run_all.sh`.
+`./run_all.sh` works on Linux/macOS and on Windows under Git Bash. Set `RSCRIPT=/path/to/Rscript` if Rscript is not on
+PATH; `BOOT_CORES` sets the number of parallel workers (default 2). The repository includes the result tables
+(`output/*.csv`), text summaries (`output/NN_*.txt`) and figures; the large bootstrap result files (`output/*.rds`) and
+logs are regenerated by `./run_all.sh` and are not tracked.
 
-Notes: absolute risks are computed as 1 - exp(-exp(logH0(t) + LP)), with logH0 the log cumulative baseline hazard at
-LP = 0 (raw LPs can be large, so S0 itself can underflow). Predictions verified against `survfit(coxph, newdata=)`.
-=======
-# hf-re-analysis
->>>>>>> 809a54b2bf7c9b7309d7c15368d7186e1a39487e
+Failed fits and warnings in each bootstrap are counted per procedure (`output/bootstrap_warnings_B1000.csv`,
+`output/bootstrap_rcs_warnings_B1000.csv`).
+
+## Computing a prediction
+
+100-day risk = 1 − exp(−exp(logH0(100) + LP)), where LP is the sum of shrunken coefficient × term and logH0(100) is the
+log cumulative baseline hazard at LP = 0 (all in `output/T5_model_specification.csv`). For a spline variable x with knots
+k1 < k2 < k3 (`output/T5_knots.csv`) the two terms are x itself and
+
+    [ (x−k1)+^3 − (x−k2)+^3 (k3−k1)/(k3−k2) + (x−k3)+^3 (k2−k1)/(k3−k2) ] / (k3−k1)^2,   with (u)+ = max(u, 0).
+
+Worked examples, checked against `survfit(coxph, newdata = )`: `output/T5b_worked_examples_flexible.csv`.
+The model has been validated internally only; it requires external validation before any clinical use.

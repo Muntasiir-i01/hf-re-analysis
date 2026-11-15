@@ -1,0 +1,50 @@
+== CHECK 1: data audit ==
+rows 299, deaths 96, no NA, no duplicates: PASS
+                            DEATH_EVENT
+serum_creatinine_placeholder   0   1
+                       1.18   11   0
+                       1.83    0   8
+                       other 192  88
+platelets == 263358.03: 25  deaths: 10 
+CPK == 582: 47  deaths: 17 
+any placeholder: 62 
+column means: platelets 263358.03  CPK 581.84 
+SC mean by outcome: 1.185 / 1.836 (survived / died)
+LVEF range 14-80 ; LVEF >= 50%: 60 (20.1%)  deaths: 14 
+non-integer ages: 60.667 
+
+== Table 1 (all 11 candidates) ==
+                              Variable       All (n=299)
+                 Age, years, mean (SD)       60.8 (11.9)
+                      Sex, male, n (%)       194 (64.9%)
+                    LVEF, %, mean (SD)       38.1 (11.8)
+ Serum creatinine, mg/dL, median [IQR]     1.1 [0.9-1.4]
+        Serum sodium, mEq/L, mean (SD)       136.6 (4.4)
+                CPK, U/L, median [IQR]   250 [116.5-582]
+      Platelets, 10^3/uL, median [IQR] 262 [212.5-303.5]
+                        Anaemia, n (%)       129 (43.1%)
+                       Diabetes, n (%)       125 (41.8%)
+            High blood pressure, n (%)       105 (35.1%)
+                        Smoking, n (%)        96 (32.1%)
+ Survived/censored (n=203)       Died (n=96)      p
+               58.8 (10.6)       65.2 (13.2) <0.001
+               132 (65.0%)        62 (64.6%)  1.000
+               40.3 (10.9)       33.5 (12.5) <0.001
+               1 [0.9-1.2]   1.3 [1.075-1.9] <0.001
+               137.2 (4.0)       135.4 (5.0)  0.002
+             245 [109-582]   259 [128.8-582]  0.684
+           263 [219.5-302] 258.5 [197.5-311]  0.426
+                83 (40.9%)        46 (47.9%)  0.307
+                85 (41.9%)        40 (41.7%)  1.000
+                66 (32.5%)        39 (40.6%)  0.214
+                66 (32.5%)        30 (31.2%)  0.932
+Note: platelets units labelled 'kiloplatelets/mL' in UCI; values shown /1000. p: Welch t-test (mean (SD) rows), Wilcoxon rank-sum (median [IQR] rows), chi-square (binary). No follow-up-time test (Reviewer 2).
+
+== Kaplan-Meier ==
+  day n_risk     S    lo    hi
+1  30    264 0.882 0.846 0.920
+2 100    173 0.750 0.701 0.802
+3 200     78 0.631 0.569 0.699
+4 250     18 0.576 0.501 0.661
+Median follow-up (reverse KM): 186 days
+Mean follow-up: 130.3  total person-days: 38948 

@@ -1,0 +1,5 @@
+"patient","age","serum_creatinine","ejection_fraction","high_blood_pressure","LP_final","risk100_final","risk100_simplified","risk100_linear_BE11"
+"A",55,1,50,0,-1.8441,8.2,8.8,8.5
+"B",60,1.5,35,1,-0.6111,25.4,19.2,30
+"C",70,2.5,25,1,0.7431,67.9,59.9,65.9
+"D",65,2,30,0,-0.3454,31.8,34.7,33.8

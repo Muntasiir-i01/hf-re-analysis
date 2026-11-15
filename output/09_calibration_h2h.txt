@@ -1,0 +1,96 @@
+Bootstrap indices of 04 and 06 identical: PASS
+
+== Paired optimism-corrected differences vs the final procedure ( BE11_rcs ) and the simplified alternative ( ORIG_rcs ), 100 days ==
+              comparison metric   diff     lo     hi
+    AHMAD minus BE11_rcs      C -0.024 -0.051  0.013
+    AHMAD minus BE11_rcs  slope -0.022 -0.192  0.161
+    AHMAD minus BE11_rcs     OE  0.000 -0.029  0.027
+    AHMAD minus BE11_rcs  Brier  0.008 -0.005  0.023
+    AHMAD minus BE11_rcs    IPA -0.041 -0.126  0.027
+    AHMAD minus BE11_rcs    ICI  0.006 -0.026  0.035
+    AHMAD minus BE11_rcs   NB10  0.006 -0.018  0.019
+    AHMAD minus BE11_rcs   NB20 -0.013 -0.040  0.020
+    AHMAD minus BE11_rcs   NB30 -0.024 -0.053  0.016
+   FULL11 minus BE11_rcs      C -0.029 -0.059  0.002
+   FULL11 minus BE11_rcs  slope -0.014 -0.154  0.150
+   FULL11 minus BE11_rcs     OE -0.020 -0.044  0.004
+   FULL11 minus BE11_rcs  Brier  0.006 -0.005  0.022
+   FULL11 minus BE11_rcs    IPA -0.033 -0.115  0.026
+   FULL11 minus BE11_rcs    ICI -0.013 -0.031  0.025
+   FULL11 minus BE11_rcs   NB10 -0.001 -0.029  0.015
+   FULL11 minus BE11_rcs   NB20 -0.001 -0.038  0.019
+   FULL11 minus BE11_rcs   NB30 -0.031 -0.050  0.021
+     BE11 minus BE11_rcs      C -0.026 -0.063 -0.003
+     BE11 minus BE11_rcs  slope  0.015 -0.104  0.185
+     BE11 minus BE11_rcs     OE -0.023 -0.041 -0.002
+     BE11 minus BE11_rcs  Brier  0.006 -0.002  0.021
+     BE11 minus BE11_rcs    IPA -0.033 -0.109  0.011
+     BE11 minus BE11_rcs    ICI -0.017 -0.032  0.023
+     BE11 minus BE11_rcs   NB10 -0.009 -0.029  0.012
+     BE11 minus BE11_rcs   NB20 -0.010 -0.044  0.017
+     BE11 minus BE11_rcs   NB30 -0.009 -0.045  0.019
+ ORIG_rcs minus BE11_rcs      C  0.001 -0.028  0.009
+ ORIG_rcs minus BE11_rcs  slope  0.034 -0.035  0.185
+ ORIG_rcs minus BE11_rcs     OE -0.001 -0.017  0.016
+ ORIG_rcs minus BE11_rcs  Brier -0.001 -0.004  0.012
+ ORIG_rcs minus BE11_rcs    IPA  0.007 -0.064  0.020
+ ORIG_rcs minus BE11_rcs    ICI -0.003 -0.017  0.014
+ ORIG_rcs minus BE11_rcs   NB10  0.004 -0.018  0.016
+ ORIG_rcs minus BE11_rcs   NB20  0.004 -0.035  0.017
+ ORIG_rcs minus BE11_rcs   NB30  0.000 -0.030  0.024
+    AHMAD minus ORIG_rcs      C -0.025 -0.054  0.021
+    AHMAD minus ORIG_rcs  slope -0.056 -0.248  0.135
+    AHMAD minus ORIG_rcs     OE  0.000 -0.032  0.028
+    AHMAD minus ORIG_rcs  Brier  0.009 -0.008  0.024
+    AHMAD minus ORIG_rcs    IPA -0.048 -0.125  0.045
+    AHMAD minus ORIG_rcs    ICI  0.008 -0.025  0.038
+    AHMAD minus ORIG_rcs   NB10  0.002 -0.020  0.021
+    AHMAD minus ORIG_rcs   NB20 -0.017 -0.038  0.028
+    AHMAD minus ORIG_rcs   NB30 -0.024 -0.054  0.020
+   FULL11 minus ORIG_rcs      C -0.030 -0.060  0.016
+   FULL11 minus ORIG_rcs  slope -0.048 -0.237  0.127
+   FULL11 minus ORIG_rcs     OE -0.020 -0.045  0.008
+   FULL11 minus ORIG_rcs  Brier  0.007 -0.010  0.022
+   FULL11 minus ORIG_rcs    IPA -0.040 -0.116  0.052
+   FULL11 minus ORIG_rcs    ICI -0.011 -0.030  0.027
+   FULL11 minus ORIG_rcs   NB10 -0.004 -0.030  0.016
+   FULL11 minus ORIG_rcs   NB20 -0.006 -0.038  0.026
+   FULL11 minus ORIG_rcs   NB30 -0.031 -0.051  0.024
+
+cal_curve() reproduces smooth_cal() at the apparent predictions: PASS
+Replicates with a valid calibration optimism: 1000 of 1000 
+ICI at the observed predictions: apparent 0.0215, optimism-corrected 0.0276
+(TS4 bootstrap-corrected ICI for BE11_rcs, a different estimator: 0.0362)
+
+Curve at selected predicted risks (final procedure before shrinkage). corrected_lo/hi = corrected curve -/+ the
+2.5-97.5th percentile spread of the replicate optimism: variability of the correction, NOT a confidence interval for the curve.
+  pred apparent optimism corrected corrected_lo corrected_hi
+ 0.097    0.079   -0.023     0.102        0.053        0.150
+ 0.204    0.230   -0.019     0.249        0.193        0.313
+ 0.296    0.337   -0.005     0.342        0.264        0.418
+ 0.495    0.516    0.029     0.487        0.407        0.573
+ 0.694    0.675    0.061     0.613        0.504        0.730
+
+== Calibration by quintile of predicted risk, final shrunken model (200 days exploratory) ==
+ horizon_days quintile n_baseline deaths_total n_at_risk observed_KM_risk
+          100       Q1         60            4        44              3.4
+          100       Q2         60            6        42             10.0
+          100       Q3         59           14        33             22.0
+          100       Q4         60           27        33             28.9
+          100       Q5         60           45        21             60.2
+          200       Q1         60            4        20              9.4
+          200       Q2         60            6        22             10.0
+          200       Q3         59           14        17             27.9
+          200       Q4         60           27        14             48.9
+          200       Q5         60           45         5             82.7
+ obs_lo obs_hi mean_predicted_risk
+    0.0    7.8                 8.5
+    2.1   17.3                13.2
+   10.0   32.4                18.2
+   16.3   39.7                29.6
+   45.2   71.1                55.0
+    0.0   18.1                14.0
+    2.1   17.3                21.5
+   13.7   39.8                29.0
+   31.2   62.0                44.9
+   65.8   91.2                72.6
