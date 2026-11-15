@@ -13,8 +13,8 @@ Specification: `output/T5_model_specification.csv`, `output/T5_knots.csv`. Worke
 
 | Metric | Final model (shrunken) | Source |
 |---|---|---|
-| Harrell C, whole follow-up | 0.730 (percentile interval 0.694 to 0.791) | `output/09_calibration_h2h.txt`, TS9 |
-| Harrell C, follow-up censored at 100 d | 0.725 (apparent 0.754) | TS9 |
+| Harrell C, whole follow-up | 0.730 (0.678 to 0.783) | TS9 |
+| Harrell C, follow-up censored at 100 d | 0.725 (0.667 to 0.781; apparent 0.754) | TS9 |
 | Calibration slope | 1.00 (0.846 before shrinkage) | TS9 |
 | O/E at 100 d | 1.02 | TS9 |
 | ICI | 0.030 | TS9 |
