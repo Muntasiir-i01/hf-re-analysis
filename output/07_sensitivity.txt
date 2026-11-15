@@ -193,3 +193,9 @@ null device
 == S7: 200-day exploratory performance (apparent, final shrunken models) ==
 BE11: n at risk 200 d = 78; KM risk = 0.369; mean predicted = 0.366; O/E = 1.009; IPA = 0.239; ICI = 0.020
 ORIG: n at risk 200 d = 78; KM risk = 0.369; mean predicted = 0.360; O/E = 1.025; IPA = 0.205; ICI = 0.015
+
+== S8: collinearity (variance inflation factors, linear terms) ==
+VIFs describe linear collinearity among model terms only; they say nothing about biological independence or interactions.
+M3: age 1.01; ejection_fraction 1.01; serum_creatinine 1.01 (max 1.01)
+M4: age 1.01; ejection_fraction 1.01; serum_creatinine 1.02; high_blood_pressure 1.01 (max 1.02)
+FULL11: age 1.12; anaemia 1.07; lcpk 1.05; diabetes 1.15; ejection_fraction 1.10; high_blood_pressure 1.04; plt100k 1.09; serum_creatinine 1.18; serum_sodium 1.17; sex 1.39; smoking 1.31 (max 1.39)

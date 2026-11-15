@@ -2,6 +2,7 @@
 
 Code, data, analysis plan and results for the revised manuscript.
 
+- **What to change in the manuscript, comment by comment:** `REVISION_CHECKLIST.md`.
 - **Plan:** `SAP.md` (locked 2026-10-11; amendments after locking are listed in §11 and §12 and are declared in the paper).
 - **Reproduce everything:** `./run_all.sh` (about 40–60 minutes with 2 cores; the two bootstraps are the slow steps).
 - **Final model (SAP §12 A5):** backward elimination from all 11 candidates (the pre-specified primary algorithm, "BE11"),
@@ -50,10 +51,10 @@ Seed 20261010; bootstrap B = 1000; resampling indices are fixed up-front, so res
 | R/04_bootstrap.R | full-process optimism bootstrap of 8 linear procedures (every step repeated from all 11 candidates in each replicate) |
 | R/05_results.R | performance (T4), selection frequencies (TS3), head-to-head of linear procedures (T6), shrunken linear models, DCA |
 | R/06_rcs_bootstrap.R | full-process bootstrap of the spline models, incl. selection-then-spline procedures (TS4, TS4b) |
-| R/07_sensitivity.R | S1–S7: placeholder values, multiple imputation, LVEF < 50%, functional form, influence, proportional hazards, 200 days |
+| R/07_sensitivity.R | S1–S8: placeholder values, multiple imputation, LVEF < 50%, functional form, influence, proportional hazards, 200 days, variance inflation factors |
 | R/08_final_flexible.R | final model and simplified alternative: coefficients, shrinkage, baseline, worked examples, risk groups, DCA, figures |
-| R/09_calibration_h2h.R | optimism-corrected smooth calibration curve (TS5), paired head-to-head vs Ahmad / full model / simplified model (T6b), calibration by quintile with baseline n and n at risk (TS6) |
-| R/10_final_model_checks.R | final-model robustness: subsets (TS7), proportional hazards, influence, 200 days (exploratory), optimism including the linear-vs-spline choice (TS8) |
+| R/09_calibration_h2h.R | optimism-corrected smooth calibration curve before shrinkage (TS5) and for the final shrunken model (TS5b), optimism-corrected performance of the final shrunken model incl. C restricted to 100 days (TS9), paired head-to-head vs Ahmad / full model / simplified model (T6b), calibration by quintile with baseline n and n at risk (TS6) |
+| R/10_final_model_checks.R | final-model robustness: subsets (TS7), LVEF truncated at 60% (TS10), proportional hazards, influence, 200 days (exploratory), optimism including the linear-vs-spline choice (TS8) |
 | R/99_session_info.R | R and package versions |
 
 ## Running

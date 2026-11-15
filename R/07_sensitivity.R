@@ -114,4 +114,11 @@ for (nm in names(FIN)) {
   cat(sprintf("%s: n at risk 200 d = %d; KM risk = %.3f; mean predicted = %.3f; O/E = %.3f; IPA = %.3f; ICI = %.3f\n",
               nm, sum(d$time >= 200), O, mean(r), O / mean(r), 1 - bs / bs0, sc$ICI))
 }
+cat("\n== S8: collinearity (variance inflation factors, linear terms) ==\n")
+cat("VIFs describe linear collinearity among model terms only; they say nothing about biological independence or interactions.\n")
+for (nm in c("M3", "M4", "FULL11")) {
+  v <- list(M3 = V3, M4 = V4, FULL11 = CANDS)[[nm]]
+  vf <- rms::vif(cph(reformulate(v, SURV), data = d))
+  cat(sprintf("%s: %s (max %.2f)\n", nm, paste(sprintf("%s %.2f", names(vf), vf), collapse = "; "), max(vf)))
+}
 sink()

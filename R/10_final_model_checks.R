@@ -37,6 +37,25 @@ print(transform(sens, C_final_model = round(C_final_model, 3), OE_final_model = 
                 refit_vs_final_max_abs_diff = round(refit_vs_final_max_abs_diff, 4)), row.names = FALSE)
 write.csv(sens, "output/TS7_final_model_sensitivity.csv", row.names = FALSE)
 
+# ---- A2. LVEF above the last knot (60%): sensitivity with LVEF truncated at 60% ----
+# With 3 knots the spline is linear beyond 60%, and the fitted slope there is positive. Few patients inform it.
+d_c <- d; d_c$ejection_fraction <- pmin(d$ejection_fraction, 60); d_c <- prep_new(d_c, KN)
+f_c <- fitcox(VF, d_c)
+m_c <- list(vars = VF, beta = FLEX$shrink * coef(f_c), logH0 = baseline_S0(FLEX$shrink * lp_of(list(vars = VF, beta = coef(f_c)), d_c), d_c))
+dr_c <- risk_at(m_c, d_c) - r_all; hi_ef <- d$ejection_fraction > 60
+cat(sprintf("\n== A2. LVEF > 60%%: %d patients (%d deaths; %d deaths by 100 days). LVEF >= 50%%: %d patients ==\n", sum(hi_ef), sum(d$DEATH_EVENT[hi_ef]),
+            sum(d$DEATH_EVENT[hi_ef] == 1 & d$time[hi_ef] <= T_PRI), sum(d$ejection_fraction >= 50)))
+cat(sprintf("Model refitted with LVEF truncated at 60%% (same knots, same shrinkage): apparent C %.3f (final model %.3f); AIC %.1f (final model %.1f)\n",
+            perf(m_c, d_c)[["C"]], perf(FLEX, d)[["C"]], AIC(f_c), AIC(fitcox(VF, d))))
+cat(sprintf("Change in predicted 100-d risk, LVEF <= 60%% (n = %d): median %.4f, max %.4f ; LVEF > 60%% (n = %d): %s\n", sum(!hi_ef),
+            median(abs(dr_c[!hi_ef])), max(abs(dr_c[!hi_ef])), sum(hi_ef), paste(sprintf("%+.3f", dr_c[hi_ef]), collapse = " ")))
+ref <- data.frame(age = 65, serum_creatinine = 1.2, high_blood_pressure = 0, ejection_fraction = c(30, 40, 50, 60, 70, 80))
+ref_c <- transform(ref, ejection_fraction = pmin(ejection_fraction, 60))
+shape <- data.frame(LVEF = ref$ejection_fraction, risk100_final_model = round(100 * risk_at(FLEX, prep_new(ref, KN)), 1),
+                    risk100_LVEF_truncated_60 = round(100 * risk_at(m_c, prep_new(ref_c, KN)), 1))
+cat("Predicted 100-d risk (%) by LVEF, age 65, creatinine 1.2, no high blood pressure:\n"); print(shape, row.names = FALSE)
+write.csv(shape, "output/TS10_lvef_shape.csv", row.names = FALSE)
+
 # ---- B. proportional hazards for the spline model (each variable tested jointly over its 2 spline terms) ----
 stopifnot(identical(VF, c("age_s1", "age_s2", "ef_s1", "ef_s2", "high_blood_pressure", "sc_s1", "sc_s2")))
 ph_fit <- function(dat) coxph(Surv(time, DEATH_EVENT) ~ cbind(age_s1, age_s2) + cbind(ef_s1, ef_s2) + high_blood_pressure + cbind(sc_s1, sc_s2),

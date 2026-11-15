@@ -15,6 +15,18 @@ Final model (shrinkage 0.846): apparent C 0.758, mean predicted 100-d risk 0.249
                          0.0080                      0.0468
                          0.0144                      0.1017
 
+== A2. LVEF > 60%: 5 patients (3 deaths; 2 deaths by 100 days). LVEF >= 50%: 60 patients ==
+Model refitted with LVEF truncated at 60% (same knots, same shrinkage): apparent C 0.758 (final model 0.758); AIC 940.9 (final model 941.0)
+Change in predicted 100-d risk, LVEF <= 60% (n = 294): median 0.0012, max 0.0188 ; LVEF > 60% (n = 5): -0.015 +0.016 -0.063 -0.000 -0.034
+Predicted 100-d risk (%) by LVEF, age 65, creatinine 1.2, no high blood pressure:
+ LVEF risk100_final_model risk100_LVEF_truncated_60
+   30                23.1                      22.9
+   40                14.2                      14.0
+   50                13.2                      13.3
+   60                15.8                      16.3
+   70                19.5                      16.3
+   80                24.0                      16.3
+
 == B. Proportional hazards, final model (2 df per spline variable) ==
 cox.zph, transform = 'km':
                     chisq df     p

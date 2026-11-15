@@ -58,18 +58,43 @@ Bootstrap indices of 04 and 06 identical: PASS
    FULL11 minus ORIG_rcs   NB30 -0.031 -0.051  0.024
 
 cal_curve() reproduces smooth_cal() at the apparent predictions: PASS
-Replicates with a valid calibration optimism: 1000 of 1000 
-ICI at the observed predictions: apparent 0.0215, optimism-corrected 0.0276
+Replicates with a valid calibration optimism: 1000 of 1000 (before shrinkage); 1000 of 1000 (shrunken)
+Before shrinkage: ICI at the observed predictions: apparent 0.0215, optimism-corrected 0.0276
 (TS4 bootstrap-corrected ICI for BE11_rcs, a different estimator: 0.0362)
 
-Curve at selected predicted risks (final procedure before shrinkage). corrected_lo/hi = corrected curve -/+ the
-2.5-97.5th percentile spread of the replicate optimism: variability of the correction, NOT a confidence interval for the curve.
+Curve at selected predicted risks (final procedure before shrinkage). corrected_lo/hi = corrected curve -/+ the 2.5-97.5th percentile spread of the replicate optimism:
+variability of the correction, NOT a confidence interval for the curve.
   pred apparent optimism corrected corrected_lo corrected_hi
  0.097    0.079   -0.023     0.102        0.053        0.150
  0.204    0.230   -0.019     0.249        0.193        0.313
  0.296    0.337   -0.005     0.342        0.264        0.418
  0.495    0.516    0.029     0.487        0.407        0.573
  0.694    0.675    0.061     0.613        0.504        0.730
+
+== FINAL (shrunken) model, shrinkage 0.846 held fixed in the replicates ==
+ICI at the observed predictions: apparent 0.0319, optimism-corrected 0.0219
+Curve at selected predicted risks (final shrunken model). corrected_lo/hi = corrected curve -/+ the 2.5-97.5th percentile spread of the replicate optimism:
+variability of the correction, NOT a confidence interval for the curve.
+  pred apparent optimism corrected corrected_lo corrected_hi
+ 0.094    0.048   -0.020     0.068        0.019        0.115
+ 0.206    0.206   -0.022     0.227        0.177        0.288
+ 0.304    0.336   -0.006     0.343        0.267        0.419
+ 0.500    0.544    0.034     0.510        0.433        0.598
+ 0.696    0.729    0.071     0.658        0.535        0.785
+
+== Final shrunken model: optimism-corrected performance at 100 days (lo/hi = apparent minus the 97.5th/2.5th percentile
+of the replicate optimism). C_0_100d = Harrell's C with follow-up administratively censored at 100 days; C = whole follow-up ==
+   metric apparent optimism corrected    lo    hi
+        C    0.758    0.029     0.730 0.678 0.783
+    slope    1.182    0.182     1.000 0.727 1.262
+       OE    1.004   -0.014     1.018 0.853 1.211
+    Brier    0.148   -0.012     0.160 0.136 0.185
+      IPA    0.212    0.060     0.153 0.039 0.257
+      ICI    0.032    0.002     0.030 0.003 0.060
+     NB10    0.180    0.005     0.175 0.122 0.225
+     NB20    0.137    0.013     0.124 0.071 0.173
+     NB30    0.092    0.014     0.078 0.027 0.125
+ C_0_100d    0.754    0.030     0.725 0.667 0.781
 
 == Calibration by quintile of predicted risk, final shrunken model (200 days exploratory) ==
  horizon_days quintile n_baseline deaths_total n_at_risk observed_KM_risk
