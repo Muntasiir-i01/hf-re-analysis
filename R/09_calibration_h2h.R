@@ -75,15 +75,16 @@ c100 <- function(m, dat) {
 }
 dev_flex <- dev_sel_rcs(SELECTOR[[FINAL_PROC]], FINAL_PROC)
 na_out <- list(cal = rep(NA_real_, length(x_eval)), cal_s = rep(NA_real_, length(x_eval_s)),
-               perf_s = rep(NA_real_, length(M)), c100 = NA_real_)
+               perf_s = rep(NA_real_, length(M)), perf_b = rep(NA_real_, length(M)), c100 = NA_real_, c100_b = NA_real_)
 opt_rep <- function(b) {
   db <- d[IDX[, b], ]
   m <- tryCatch(dev_flex(db), error = function(e) NULL); if (is.null(m)) return(na_out)
   ms <- shrink_in(m, db)
+  pb <- tryCatch(perf(ms, db)[M], error = function(e) na_out$perf_b); cb <- c100(m, db)
   list(cal   = tryCatch(cal_curve(risk_at(m, db), db, x_eval) - cal_curve(risk_at(m, d), d, x_eval), error = function(e) na_out$cal),
        cal_s = tryCatch(cal_curve(risk_at(ms, db), db, x_eval_s) - cal_curve(risk_at(ms, d), d, x_eval_s), error = function(e) na_out$cal_s),
-       perf_s = tryCatch(perf(ms, db)[M] - perf(ms, d)[M], error = function(e) na_out$perf_s),
-       c100 = c100(m, db) - c100(m, d))
+       perf_s = tryCatch(pb - perf(ms, d)[M], error = function(e) na_out$perf_s), perf_b = pb,
+       c100 = cb - c100(m, d), c100_b = cb)
 }
 reps <- boot_lapply(seq_len(B), opt_rep)
 opt   <- do.call(rbind, lapply(reps, `[[`, "cal")); opt_s <- do.call(rbind, lapply(reps, `[[`, "cal_s"))
@@ -123,13 +124,20 @@ print(round(curve_s[sel_s, ], 3), row.names = FALSE)
 # optimism-corrected performance of the final shrunken model, and C restricted to 100 days
 ps <- do.call(rbind, lapply(reps, `[[`, "perf_s")); colnames(ps) <- M
 app_ps <- perf(FLEX, d)[M]; ops <- colMeans(ps, na.rm = TRUE)
-shr_perf <- data.frame(metric = M, apparent = app_ps, optimism = ops, corrected = app_ps - ops,
-                       lo = app_ps - apply(ps, 2, quantile, 0.975, na.rm = TRUE), hi = app_ps - apply(ps, 2, quantile, 0.025, na.rm = TRUE), row.names = NULL)
+# intervals: same construction as Table 4 (R/05) and R/06 -- location-shifted percentile interval,
+# i.e. percentiles of the replicate bootstrap-sample performance minus the mean optimism; for the calibration
+# slope, percentiles of the replicate-wise corrected slope
+pbm <- do.call(rbind, lapply(reps, `[[`, "perf_b")); colnames(pbm) <- M
+lo_s <- apply(pbm, 2, quantile, 0.025, na.rm = TRUE) - ops; hi_s <- apply(pbm, 2, quantile, 0.975, na.rm = TRUE) - ops
+rc_s <- app_ps["slope"] - ps[, "slope"]
+lo_s["slope"] <- quantile(rc_s, 0.025, na.rm = TRUE); hi_s["slope"] <- quantile(rc_s, 0.975, na.rm = TRUE)
+shr_perf <- data.frame(metric = M, apparent = app_ps, optimism = ops, corrected = app_ps - ops, lo = lo_s, hi = hi_s, row.names = NULL)
 oc <- sapply(reps, `[[`, "c100"); a100 <- c100(APP, d)
 shr_perf <- rbind(shr_perf, data.frame(metric = "C_0_100d", apparent = a100, optimism = mean(oc, na.rm = TRUE), corrected = a100 - mean(oc, na.rm = TRUE),
-                                       lo = a100 - quantile(oc, 0.975, na.rm = TRUE), hi = a100 - quantile(oc, 0.025, na.rm = TRUE), row.names = NULL))
+                                       lo = quantile(sapply(reps, `[[`, "c100_b"), 0.025, na.rm = TRUE) - mean(oc, na.rm = TRUE),
+                                       hi = quantile(sapply(reps, `[[`, "c100_b"), 0.975, na.rm = TRUE) - mean(oc, na.rm = TRUE), row.names = NULL))
 write.csv(shr_perf, "output/TS9_final_shrunken_model_performance.csv", row.names = FALSE)
-cat("\n== Final shrunken model: optimism-corrected performance at 100 days (lo/hi = apparent minus the 97.5th/2.5th percentile\nof the replicate optimism). C_0_100d = Harrell's C with follow-up administratively censored at 100 days; C = whole follow-up ==\n")
+cat("\n== Final shrunken model: optimism-corrected performance at 100 days (lo/hi = location-shifted bootstrap percentile interval,\nas in Table 4; slope: percentiles of the replicate-wise corrected slope). C_0_100d = Harrell's C with follow-up administratively censored at 100 days; C = whole follow-up ==\n")
 print(transform(shr_perf, apparent = round(apparent, 3), optimism = round(optimism, 3), corrected = round(corrected, 3), lo = round(lo, 3), hi = round(hi, 3)), row.names = FALSE)
 
 th <- theme_minimal(base_size = 11) + theme(panel.grid.minor = element_blank(), legend.position = "bottom")

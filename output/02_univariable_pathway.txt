@@ -117,7 +117,7 @@ BE11 (all 11 candidates):
    age=<0.001  ejection_fraction=<0.001  high_blood_pressure=0.020  serum_creatinine=<0.001  serum_sodium=0.108 
    age=<0.001  ejection_fraction=<0.001  high_blood_pressure=0.026  serum_creatinine=<0.001 
   -> selected: age ejection_fraction high_blood_pressure serum_creatinine 
-ORIG = reconstruction of the submitted procedure (original script not retained):
+ORIG = reconstruction of the submitted procedure (original exploratory code not rerunnable end to end):
   univariable screen of all 11 candidates (p < 0.05), + anaemia, - high blood pressure, then backward elimination
                 age             anaemia                lcpk            diabetes 
              0.0000              0.0998              0.9863              0.8400 

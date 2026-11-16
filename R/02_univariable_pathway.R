@@ -49,7 +49,7 @@ trace_be <- function(vars, max_vars = Inf) {
     vars <- setdiff(vars, names(which.max(p))) }
   names(coef(f)) }
 cat("BE11 (all 11 candidates):\n"); sel_be11 <- trace_be(CANDS); cat("  -> selected:", sel_be11, "\n")
-cat("ORIG = reconstruction of the submitted procedure (original script not retained):\n")
+cat("ORIG = reconstruction of the submitted procedure (original exploratory code not rerunnable end to end):\n")
 cat("  univariable screen of all 11 candidates (p < 0.05), + anaemia, - high blood pressure, then backward elimination\n")
 p_uni <- sapply(CANDS, function(v) unname(wald_p(fitcox(v, d)))); print(round(p_uni, 4))
 cat("  passed the screen:", CANDS[p_uni < 0.05], "\n")

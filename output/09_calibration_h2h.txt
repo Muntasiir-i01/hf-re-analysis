@@ -82,19 +82,19 @@ variability of the correction, NOT a confidence interval for the curve.
  0.500    0.544    0.034     0.510        0.433        0.598
  0.696    0.729    0.071     0.658        0.535        0.785
 
-== Final shrunken model: optimism-corrected performance at 100 days (lo/hi = apparent minus the 97.5th/2.5th percentile
-of the replicate optimism). C_0_100d = Harrell's C with follow-up administratively censored at 100 days; C = whole follow-up ==
+== Final shrunken model: optimism-corrected performance at 100 days (lo/hi = location-shifted bootstrap percentile interval,
+as in Table 4; slope: percentiles of the replicate-wise corrected slope). C_0_100d = Harrell's C with follow-up administratively censored at 100 days; C = whole follow-up ==
    metric apparent optimism corrected    lo    hi
-        C    0.758    0.029     0.730 0.678 0.783
+        C    0.758    0.029     0.730 0.694 0.791
     slope    1.182    0.182     1.000 0.727 1.262
-       OE    1.004   -0.014     1.018 0.853 1.211
-    Brier    0.148   -0.012     0.160 0.136 0.185
-      IPA    0.212    0.060     0.153 0.039 0.257
-      ICI    0.032    0.002     0.030 0.003 0.060
-     NB10    0.180    0.005     0.175 0.122 0.225
-     NB20    0.137    0.013     0.124 0.071 0.173
-     NB30    0.092    0.014     0.078 0.027 0.125
- C_0_100d    0.754    0.030     0.725 0.667 0.781
+       OE    1.004   -0.014     1.018 0.984 1.042
+    Brier    0.148   -0.012     0.160 0.128 0.176
+      IPA    0.212    0.060     0.153 0.093 0.298
+      ICI    0.032    0.002     0.030 0.018 0.052
+     NB10    0.180    0.005     0.175 0.125 0.225
+     NB20    0.137    0.013     0.124 0.070 0.182
+     NB30    0.092    0.014     0.078 0.036 0.138
+ C_0_100d    0.754    0.030     0.725 0.683 0.795
 
 == Calibration by quintile of predicted risk, final shrunken model (200 days exploratory) ==
  horizon_days quintile n_baseline deaths_total n_at_risk observed_KM_risk
@@ -111,6 +111,15 @@ of the replicate optimism). C_0_100d = Harrell's C with follow-up administrative
  obs_lo obs_hi mean_predicted_risk
     0.0    7.8                 8.5
     2.1   17.3                13.2
+   10.0   32.4                18.2
+   16.3   39.7                29.6
+   45.2   71.1                55.0
+    0.0   18.1                14.0
+    2.1   17.3                21.5
+   13.7   39.8                29.0
+   31.2   62.0                44.9
+   65.8   91.2                72.6
+   17.3                13.2
    10.0   32.4                18.2
    16.3   39.7                29.6
    45.2   71.1                55.0
