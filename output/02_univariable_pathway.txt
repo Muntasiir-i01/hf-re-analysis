@@ -176,11 +176,14 @@ PASS
 mean predicted S(100) = 0.7543 ; KM S(100) = 0.7497
 
 == Cross-check Brier/IPA/AUC vs riskRegression::Score ==
-        model times     Brier       IPA
-1: Null model   100 0.1876252 0.0000000
-2:         M3   100 0.1597761 0.1484293
-   model times       AUC
-1:    M3   100 0.7297356
+Key: <model, times>
+        model times       IPA     Brier
+       <fctr> <num>     <num>     <num>
+1: Null model   100 0.0000000 0.1876252
+2:         M3   100 0.1484293 0.1597761
+    model times       AUC
+   <fctr> <num>     <num>
+1:     M3   100 0.7297356
 own perf():
      C  slope     OE  Brier    IPA    ICI   NB10   NB20   NB30 
 0.7173 1.0000 1.0186 0.1597 0.1485 0.0012 0.1742 0.1060 0.0846 
