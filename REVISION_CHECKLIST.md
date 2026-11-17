@@ -9,7 +9,7 @@ All performance numbers are optimism-corrected (full-process bootstrap, B = 1000
 ## Final model (replaces the submitted three-variable model)
 
 Age, LVEF and serum creatinine (3-knot restricted cubic splines) plus high blood pressure, uniform shrinkage 0.846.
-Specification: `output/T5_model_specification.csv`, `output/T5_knots.csv`. Worked examples: `output/08_final_model.txt`.
+Specification: `output/T5_model_specification.csv`, `output/T5_knots.csv`. Worked examples: `output/08_final_flexible.txt`.
 
 | Metric | Final model (shrunken) | Source |
 |---|---|---|
@@ -27,7 +27,7 @@ Simplified three-variable alternative (no high blood pressure, shrinkage 0.880):
 
 | # | Comment | Status | What to write |
 |---|---|---|---|
-| 1 | Absolute risks in the worked example are wrong | DONE (code) | Risks recomputed with `survfit(newdata=)`; replace every worked example with `output/08_final_model.txt`. |
+| 1 | Absolute risks in the worked example are wrong | DONE (code) | Risks recomputed with `survfit(newdata=)`; replace every worked example with `output/08_final_flexible.txt`. |
 | 2 | Baseline survival was the centred one (0.7996 at covariate means, not at zero) | DONE (code) | State the error openly. Report S0(100) for the stated reference patient and the centring values in the model table (T5). |
 | 3 | Model development: data-driven selection not included in validation; screening undocumented | DONE (code) + TEXT | Primary procedure = backward elimination from 11 candidates, repeated inside every bootstrap replicate. Say plainly that the original screening code was exploratory and was not retained, and that `ORIG` is a clean recoding that reproduces the submitted univariable estimates, starting model and final model (SAP A6). High blood pressure selected in 55.4% of replicates: report as selection instability. |
 | 4 | Sample size inadequate | DONE (code) + TEXT | Riley criteria: 829 (conservative) or 372 (optimistic) needed for 11 parameters; available 299, 96 events, 8.7 events per parameter (`output/03_samplesize*.txt`). State as main limitation; shrinkage is the mitigation. |
