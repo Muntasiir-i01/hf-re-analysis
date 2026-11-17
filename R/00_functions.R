@@ -91,7 +91,7 @@ dev_BE11 <- function(dat) {               # primary: backward elimination from a
 }
 
 # ORIG: RECONSTRUCTION of the development procedure of the submitted manuscript. The original screening code was
-# exploratory and cannot be rerun end to end; the rules below are re-implemented from the description in the submitted manuscript and reproduce
+# exploratory and was not retained; the rules below are re-implemented from the description in the submitted manuscript and reproduce
 # its univariable estimates and its final model in the full data (R/02, CHECK 2 and CHECK 7):
 #   1. univariable Cox model for each of the 11 candidates; keep those with p < 0.05
 #   2. add anaemia (retained on the clinical rationale given in the submission)

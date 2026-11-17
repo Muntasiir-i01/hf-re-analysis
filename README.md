@@ -15,7 +15,7 @@ Code, data, analysis plan and results for the revised manuscript.
 
 ## The submitted procedure is a reconstruction
 
-The code used for variable screening in the originally submitted manuscript was exploratory and is not available in a form that can be rerun end to end. `dev_ORIG()` in
+The code used for variable screening in the originally submitted manuscript was exploratory and was not retained. `dev_ORIG()` in
 `R/00_functions.R` re-implements that procedure from its description in the submitted manuscript: univariable Cox screening
 of all 11 candidates (p < 0.05), anaemia added, high blood pressure excluded, then backward elimination (p < 0.05).
 `R/02_univariable_pathway.R` verifies that this reconstruction reproduces the submitted univariable hazard ratios (CHECK 2)
