@@ -36,6 +36,12 @@ R with survival, rms, riskRegression, glmnet, Hmisc, mice, ggplot2, survminer, f
 results in `output/` are recorded in `output/sessionInfo.txt` and `output/package_versions.csv`, written by
 `R/99_session_info.R` after all packages are loaded. Model estimates and bootstrap results do not depend on the R or
 package version except the ridge/LASSO rows, which depend on the glmnet version (SAP §11 A2).
+
+Independent rerun (authors' machine, 2026-11-17; R 4.6.0, survival 3.8.6, rms 8.1.1, glmnet 5.1, against outputs generated with
+R 4.3.3, survival 3.5.8, rms 6.7.1, glmnet 4.1.8): final model coefficients, shrinkage factors, baseline hazards and all
+performance estimates of the non-penalised procedures agreed to at least 12 significant digits; selection frequencies of
+BE11 and ORIG were identical. Ridge and LASSO rows differed by up to 0.004 in corrected C, 0.009 in corrected slope and
+5.3 percentage points in LASSO selection frequency.
 Seed 20261010; bootstrap B = 1000; resampling indices are fixed up-front, so results do not depend on the number of cores.
 
 ## Scripts
