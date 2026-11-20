@@ -67,11 +67,14 @@ one_rep <- function(b) {
   db <- d[IDX[, b], ]
   setNames(lapply(names(DEV), function(p) {
     set.seed(SEED + SEEDOFF[[p]] + b, kind = "Mersenne-Twister")
-    m <- tryCatch(DEV[[p]](db, IDX[, b]), error = function(e) NULL); if (is.null(m)) return(NULL)
+    cw <- catch_warnings({
+    m <- tryCatch(DEV[[p]](db, IDX[, b]), error = function(e) NULL); if (is.null(m)) return(list(failed = TRUE))
     x <- GRID[[p]]$x
     list(boot = perf(m, db), orig = perf(m, d), c100_boot = c100(m, db), c100_orig = c100(m, d),
          pred = risk_at(m, d), vars = m$vars, lambda = m$lambda, lambda_edge = m$lambda_edge, gamma = m$gamma, sel = m$sel,
          cal = tryCatch(cal_curve(risk_at(m, db), db, x) - cal_curve(risk_at(m, d), d, x), error = function(e) rep(NA_real_, length(x))))
+    })
+    out <- cw$value; out$warnings <- cw$warnings; out
   }), names(DEV))
 }
 
@@ -92,6 +95,18 @@ sink("output/11_ridge_primary.txt", split = TRUE)
 cat("Bootstrap indices identical to 04 and 06 (needed for the paired comparisons):", identical(IDX, bt$IDX), "\n")
 stopifnot(identical(IDX, bt$IDX))
 cat("CV folds for the ridge penalty assigned by patient (bootstrap copies of a patient kept in one fold)\n")
+for (b in seq_len(B)) for (p in names(DEV)) if (isTRUE(res[[b]][[p]]$failed)) res[[b]][p] <- list(NULL)
+wsum <- do.call(rbind, lapply(names(DEV), function(p) {
+  w <- lapply(res, function(r) r[[p]]$warnings)
+  data.frame(procedure = p, failed_fits = sum(sapply(res, function(r) is.null(r[[p]]))), reps_with_warning = sum(lengths(w) > 0), n_warnings = sum(lengths(w)))
+}))
+wmsg <- do.call(rbind, lapply(names(DEV), function(p) {
+  tb <- table(gsub("\\s+", " ", unlist(lapply(res, function(r) r[[p]]$warnings)))); if (length(tb) == 0) return(NULL)
+  data.frame(procedure = p, message = names(tb), n = as.vector(tb))
+}))
+cat("\n== Failed fits and warnings across bootstrap replicates ==\n"); print(wsum, row.names = FALSE); if (!is.null(wmsg)) print(wmsg, row.names = FALSE)
+write.csv(wsum, sprintf("output/bootstrap_ridge_warnings_B%d.csv", B), row.names = FALSE)
+if (!is.null(wmsg)) write.csv(wmsg, sprintf("output/bootstrap_ridge_warning_messages_B%d.csv", B), row.names = FALSE)
 
 # ---- optimism-corrected performance, same interval construction as Table 4 ----
 grab <- function(res, p, what) t(sapply(res, function(r) if (is.null(r[[p]])) rep(NA_real_, length(M)) else r[[p]][[what]][M]))

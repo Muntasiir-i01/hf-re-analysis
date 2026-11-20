@@ -8,31 +8,36 @@ All performance numbers are optimism-corrected (full-process bootstrap, B = 1000
 
 ## Models (decision of 2026-11-20, SAP §12 A10; supersedes the BE11 final model)
 
-Numbers below were generated with R 4.3.3 / glmnet 4.1.8 and become final after the authors' rerun of `R/11_ridge_primary.R`
-(R 4.6.0 / glmnet 5.1). Optimism-corrected at 100 days, B = 1000, all steps repeated in each replicate.
+Reference numbers: authors' run, R 4.6.0 / glmnet 5.1 (commit 5e8edb4). Optimism-corrected at 100 days, B = 1000, all steps
+repeated in each replicate (penalty tuning, screening, selection, spline refit, shrinkage).
 
 | Metric | Primary: ridge, 11 candidates | Secondary: age, LVEF, creatinine (splines, heuristic shrinkage) | Sensitivity: ridge + splines | Previous final (BE11 + splines + shrinkage) |
 |---|---|---|---|---|
-| Harrell C | 0.704 (0.672 to 0.771) | 0.731 (0.689 to 0.792) | 0.725 | 0.730 |
-| C, follow-up censored at 100 d | 0.699 | 0.724 | 0.721 | 0.725 |
-| Calibration slope | 0.987 (0.662 to 1.313) | 1.100 (0.842 to 1.372) | 0.904 | 1.00 by construction |
-| O/E | 1.008 | 1.014 | 1.022 | 1.018 |
-| IPA | 0.127 | 0.155 | 0.167 | 0.153 |
-| Net benefit 10 / 20 / 30% | 0.171 / 0.108 / 0.046 | 0.172 / 0.123 / 0.078 | 0.175 / 0.121 / 0.071 | 0.175 / 0.124 / 0.078 |
+| Harrell C | 0.706 (0.672 to 0.773) | 0.731 (0.689 to 0.792) | 0.725 (0.672 to 0.779) | 0.730 |
+| C, follow-up censored at 100 d | 0.700 | 0.724 | 0.718 | 0.725 |
+| Calibration slope | 0.996 (0.636 to 1.295) | 1.100 (0.842 to 1.372) | 0.920 | 1.00 by construction |
+| O/E | 1.009 | 1.014 | 1.022 | 1.018 |
+| IPA | 0.129 | 0.155 | 0.162 | 0.153 |
+| ICI (no interval) | 0.012 | 0.035 | 0.016 | 0.030 |
+| Net benefit 10 / 20 / 30% | 0.170 / 0.114 / 0.052 | 0.172 / 0.123 / 0.078 | 0.174 / 0.116 / 0.073 | 0.175 / 0.124 / 0.078 |
 
 Sources: `output/T10_primary_secondary_performance.csv`, `output/T10b_all_strategies_corrected.csv`, TS9.
 
-- Cost of parsimony (secondary minus primary): C +0.027 (-0.017 to 0.057); Brier and net benefit also not worse (`T14_paired_vs_primary.csv`). The 3-variable model loses no measurable predictive information against the 11-variable penalised model.
-- Splines vs linear (ridge + splines minus ridge): C +0.021 (-0.010 to 0.042).
-- Secondary model: heuristic shrinkage 0.805 in the full data (0.74 to 0.87 across replicates); corrected slope 1.10 means the heuristic factor (p = 17) shrinks somewhat too much, i.e. predictions slightly too close to the average. State it.
-- Ridge penalty variability: lambda 0.06 in the full data, 0.06 to 0.42 across replicates (2.5th to 97.5th percentile), at the edge of the grid in 0.2% (TS11). Calibration slope of replicate models in the original data: median 1.25, 1.3% below 0.8.
-- Prediction instability: mean absolute prediction error 0.050 (primary), 0.053 (secondary) (TS12, `FigS_prediction_instability.png`).
-- Worked examples, predicted 100-day risk, primary / secondary (`T12_worked_examples_primary.csv`; other predictors at stated reference values): A 7.2 / 10.0%; B 23.4 / 20.1%; C 52.5 / 57.3%; D 26.0 / 34.5%.
-- Risk thirds (primary; illustration): observed 100-day KM risk 8.4 / 21.0 / 45.4% vs mean predicted 10.2 / 21.2 / 43.9% (T13).
-- DCA (apparent): primary above both default strategies from 4% to 99%, but only 47 / 13 / 3 patients above 40 / 60 / 80%; main result = corrected NB at 10 to 30% (T15, `Fig_dca_primary.png`).
-- Proportional hazards of the primary linear predictor: p = 0.12 (whole follow-up), 0.39 (0 to 100 d).
+- Cost of parsimony (secondary minus primary): C +0.025 (-0.019 to 0.056); Brier -0.005 (-0.024 to 0.007); NB20 +0.009 (-0.025 to 0.042) (`T14_paired_vs_primary.csv`). No measurable loss from reducing 11 predictors to 3.
+- Splines vs linear (ridge + splines minus ridge): C +0.018 (-0.012 to 0.044).
+- Other strategies minus primary, C: FULL11 -0.006, BE11 -0.002, LASSO -0.001, Ahmad 0.000, ORIG -0.007; all intervals include 0 (T14).
+- Secondary model: heuristic shrinkage 0.805 in the full data (0.74 to 0.87 across replicates); corrected slope 1.10, so the heuristic factor (p = 17) shrinks somewhat too much (predictions slightly too close to the average). The full-data variable set (age, LVEF, creatinine) was selected in 31.0% of replicates; anaemia and/or sodium were often added (TS11 text in `11_ridge_primary.txt`).
+- Ridge penalty: lambda 0.054 in the full data, 0.048 to 0.428 across replicates, at the grid edge in 0.1%. Ridge + splines: lambda at the lower grid edge in the full data and in 19.1% of replicates (nearly unpenalised): state for the sensitivity model.
+- Calibration slope of replicate models in the original data, primary: median 1.22, 1.7% below 0.8 (TS11).
+- Prediction instability: mean absolute prediction error 0.049 (primary), 0.053 (secondary), 0.060 (ridge + splines) (TS12, `FigS_prediction_instability.png`).
+- Worked examples, predicted 100-day risk, primary / secondary (`T12_worked_examples_primary.csv`; other predictors at stated reference values; checked against `survfit(newdata=)`): A 6.9 / 10.0%; B 23.5 / 20.1%; C 54.5 / 57.3%; D 26.7 / 34.5%.
+- Primary model: lambda.min 0.05413; log cumulative baseline hazard at 100 d (all predictors 0) -0.4379 (`11_ridge_primary.txt`, T11).
+- Risk thirds (primary; illustration only): observed 100-day KM risk 10.4 / 19.0 / 45.6% vs mean predicted 10.2 / 21.4 / 43.8% (T13).
+- DCA (apparent): primary above both default strategies from 4% to 99%, secondary from 6% to 94%; only 46 / 13 / 2 patients above 40 / 60 / 80% (primary). Main result = corrected NB at 10 to 30% (T15, `Fig_dca_primary.png`).
+- Proportional hazards of the primary linear predictor: p = 0.077 (whole follow-up), 0.296 (0 to 100 d).
 - Method detail to state: CV folds assigned by patient within bootstrap samples (otherwise duplicates leak between folds and too small a penalty is chosen; seen in a check).
-- Interpretation of ridge coefficients: penalised log hazard ratios, no p-values or confidence intervals (T11).
+- Ridge coefficients are penalised log hazard ratios: no p-values or confidence intervals (T11).
+- Bootstrap warnings: 16 in the authors' run (content not logged); the script now logs them (`output/bootstrap_ridge_warnings_B1000.csv`) on the next run. In a check run (R 4.3.3) there were 2 warnings ("Loglik converged before variable 2"), no failed fits.
 
 ## Reviewer 2
 
