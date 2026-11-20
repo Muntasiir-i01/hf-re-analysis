@@ -1,6 +1,14 @@
 Bootstrap indices identical to 04 and 06 (needed for the paired comparisons): TRUE 
 CV folds for the ridge penalty assigned by patient (bootstrap copies of a patient kept in one fold)
 
+== Failed fits and warnings across bootstrap replicates ==
+ procedure failed_fits reps_with_warning n_warnings
+     RIDGE           0                 3          6
+ RIDGE_rcs           0                 0          0
+ SIMPLE_hs           0                 0          0
+ procedure                                                            message n
+     RIDGE Loglik converged before variable 2 ; coefficient may be infinite.  6
+
 == Optimism-corrected performance at 100 days (B = 1000; lo/hi: location-shifted percentile interval; slope: replicate-wise corrected; ICI: no interval) ==
 RIDGE = primary; SIMPLE_hs = secondary parsimonious model; RIDGE_rcs = sensitivity
  procedure   metric apparent optimism corrected    lo    hi
