@@ -4,26 +4,26 @@ CV folds for the ridge penalty assigned by patient (bootstrap copies of a patien
 == Optimism-corrected performance at 100 days (B = 1000; lo/hi: location-shifted percentile interval; slope: replicate-wise corrected; ICI: no interval) ==
 RIDGE = primary; SIMPLE_hs = secondary parsimonious model; RIDGE_rcs = sensitivity
  procedure   metric apparent optimism corrected    lo    hi
-     RIDGE        C    0.733    0.029     0.704 0.672 0.771
-     RIDGE    slope    1.181    0.194     0.987 0.662 1.313
-     RIDGE       OE    0.995   -0.012     1.008 0.965 1.014
-     RIDGE    Brier    0.155   -0.010     0.165 0.136 0.184
-     RIDGE      IPA    0.174    0.047     0.127 0.049 0.241
-     RIDGE      ICI    0.022    0.011     0.011    NA    NA
-     RIDGE     NB10    0.173    0.003     0.171 0.118 0.221
-     RIDGE     NB20    0.119    0.012     0.108 0.064 0.162
-     RIDGE     NB30    0.063    0.017     0.046 0.016 0.126
-     RIDGE C_0_100d    0.729    0.030     0.699 0.660 0.775
- RIDGE_rcs        C    0.755    0.029     0.725 0.674 0.779
- RIDGE_rcs    slope    1.095    0.191     0.904 0.571 1.200
- RIDGE_rcs       OE    1.010   -0.013     1.022 0.967 1.033
- RIDGE_rcs    Brier    0.146   -0.011     0.157 0.131 0.183
- RIDGE_rcs      IPA    0.220    0.053     0.167 0.052 0.283
- RIDGE_rcs      ICI    0.022    0.008     0.014    NA    NA
- RIDGE_rcs     NB10    0.179    0.004     0.175 0.117 0.221
- RIDGE_rcs     NB20    0.133    0.012     0.121 0.065 0.165
- RIDGE_rcs     NB30    0.087    0.016     0.071 0.022 0.131
- RIDGE_rcs C_0_100d    0.751    0.030     0.721 0.666 0.783
+     RIDGE        C    0.734    0.027     0.706 0.672 0.773
+     RIDGE    slope    1.175    0.179     0.996 0.636 1.295
+     RIDGE       OE    0.996   -0.013     1.009 0.967 1.017
+     RIDGE    Brier    0.155   -0.009     0.164 0.135 0.184
+     RIDGE      IPA    0.174    0.045     0.129 0.049 0.244
+     RIDGE      ICI    0.021    0.009     0.012    NA    NA
+     RIDGE     NB10    0.173    0.003     0.170 0.119 0.221
+     RIDGE     NB20    0.125    0.011     0.114 0.066 0.160
+     RIDGE     NB30    0.067    0.016     0.052 0.020 0.125
+     RIDGE C_0_100d    0.728    0.028     0.700 0.660 0.772
+ RIDGE_rcs        C    0.752    0.028     0.725 0.672 0.779
+ RIDGE_rcs    slope    1.103    0.183     0.920 0.587 1.224
+ RIDGE_rcs       OE    1.009   -0.013     1.022 0.969 1.033
+ RIDGE_rcs    Brier    0.148   -0.010     0.158 0.131 0.185
+ RIDGE_rcs      IPA    0.213    0.051     0.162 0.042 0.278
+ RIDGE_rcs      ICI    0.023    0.007     0.016    NA    NA
+ RIDGE_rcs     NB10    0.178    0.004     0.174 0.119 0.223
+ RIDGE_rcs     NB20    0.128    0.012     0.116 0.067 0.164
+ RIDGE_rcs     NB30    0.088    0.015     0.073 0.020 0.130
+ RIDGE_rcs C_0_100d    0.746    0.028     0.718 0.665 0.782
  SIMPLE_hs        C    0.752    0.022     0.731 0.689 0.792
  SIMPLE_hs    slope    1.242    0.142     1.100 0.842 1.372
  SIMPLE_hs       OE    1.000   -0.013     1.014 0.988 1.039
@@ -37,26 +37,26 @@ RIDGE = primary; SIMPLE_hs = secondary parsimonious model; RIDGE_rcs = sensitivi
 
 == All strategies, optimism-corrected at 100 days (same bootstrap samples) ==
                         procedure     C slope    OE Brier   IPA   ICI  NB10
-                            RIDGE 0.704 0.987 1.008 0.165 0.127 0.011 0.171
-                        RIDGE_rcs 0.725 0.904 1.022 0.157 0.167 0.014 0.175
+                            RIDGE 0.706 0.996 1.009 0.164 0.129 0.012 0.170
+                        RIDGE_rcs 0.725 0.920 1.022 0.158 0.162 0.016 0.174
                         SIMPLE_hs 0.731 1.100 1.014 0.159 0.155 0.035 0.172
  BE11_rcs_shrunk (previous final) 0.730 1.000 1.018 0.160 0.153 0.030 0.175
                            FULL11 0.701 0.832 1.031 0.167 0.112 0.023 0.170
                              BE11 0.704 0.861 1.029 0.167 0.112 0.019 0.162
-                            LASSO 0.702 1.031 1.005 0.166 0.119 0.022 0.165
-         RIDGE (04, random folds) 0.703 0.996 1.008 0.166 0.119 0.018 0.169
+                            LASSO 0.705 1.039 1.007 0.166 0.121 0.022 0.157
+         RIDGE (04, random folds) 0.706 1.005 1.009 0.165 0.123 0.018 0.169
                             AHMAD 0.706 0.824 1.051 0.169 0.104 0.042 0.176
                              ORIG 0.699 0.900 1.032 0.168 0.109 0.017 0.170
                          M3_fixed 0.711 0.957 1.032 0.164 0.129 0.015 0.172
   NB20  NB30
- 0.108 0.046
- 0.121 0.071
+ 0.114 0.052
+ 0.116 0.073
  0.123 0.078
  0.124 0.078
  0.110 0.047
  0.101 0.069
- 0.113 0.055
- 0.107 0.046
+ 0.106 0.063
+ 0.113 0.052
  0.099 0.054
  0.098 0.076
  0.103 0.080
@@ -67,69 +67,69 @@ RIDGE (04) below = ridge with default random CV folds, as in Table 4
 == Paired optimism-corrected differences against the primary model (RIDGE); same bootstrap samples ==
 BE11_rcs: C only (C does not depend on shrinkage; the other measures would need the shrunken replicates)
                            comparison metric   diff     lo    hi
-                SIMPLE_hs minus RIDGE      C  0.027 -0.017 0.057
-                SIMPLE_hs minus RIDGE  slope  0.113 -0.164 0.377
-                SIMPLE_hs minus RIDGE  Brier -0.005 -0.023 0.007
-                SIMPLE_hs minus RIDGE    IPA  0.028 -0.037 0.121
-                SIMPLE_hs minus RIDGE   NB20  0.015 -0.026 0.041
-                RIDGE_rcs minus RIDGE      C  0.021 -0.010 0.042
-                RIDGE_rcs minus RIDGE  slope -0.083 -0.250 0.015
-                RIDGE_rcs minus RIDGE  Brier -0.008 -0.021 0.006
-                RIDGE_rcs minus RIDGE    IPA  0.040 -0.033 0.111
-                RIDGE_rcs minus RIDGE   NB20  0.013 -0.016 0.027
-                   FULL11 minus RIDGE      C -0.004 -0.012 0.004
-                   FULL11 minus RIDGE  slope -0.155 -0.306 0.018
-                   FULL11 minus RIDGE  Brier  0.003 -0.008 0.005
-                   FULL11 minus RIDGE    IPA -0.015 -0.028 0.044
-                   FULL11 minus RIDGE   NB20  0.002 -0.024 0.023
-                     BE11 minus RIDGE      C  0.000 -0.024 0.007
-                     BE11 minus RIDGE  slope -0.126 -0.300 0.062
-                     BE11 minus RIDGE  Brier  0.003 -0.007 0.007
-                     BE11 minus RIDGE    IPA -0.014 -0.039 0.041
-                     BE11 minus RIDGE   NB20 -0.006 -0.031 0.022
-                    LASSO minus RIDGE      C -0.002 -0.014 0.006
-                    LASSO minus RIDGE  slope  0.044 -0.073 0.173
-                    LASSO minus RIDGE  Brier  0.001 -0.008 0.003
-                    LASSO minus RIDGE    IPA -0.008 -0.018 0.043
-                    LASSO minus RIDGE   NB20  0.005 -0.023 0.019
-                    AHMAD minus RIDGE      C  0.002 -0.030 0.036
-                    AHMAD minus RIDGE  slope -0.163 -0.418 0.150
-                    AHMAD minus RIDGE  Brier  0.004 -0.013 0.013
-                    AHMAD minus RIDGE    IPA -0.023 -0.070 0.069
-                    AHMAD minus RIDGE   NB20 -0.009 -0.033 0.031
-                     ORIG minus RIDGE      C -0.005 -0.039 0.009
-                     ORIG minus RIDGE  slope -0.088 -0.272 0.147
-                     ORIG minus RIDGE  Brier  0.003 -0.008 0.013
-                     ORIG minus RIDGE    IPA -0.018 -0.066 0.043
-                     ORIG minus RIDGE   NB20 -0.010 -0.041 0.017
- RIDGE (04, random folds) minus RIDGE      C -0.001 -0.006 0.004
- RIDGE (04, random folds) minus RIDGE  slope  0.009 -0.087 0.113
+                SIMPLE_hs minus RIDGE      C  0.025 -0.019 0.056
+                SIMPLE_hs minus RIDGE  slope  0.104 -0.176 0.372
+                SIMPLE_hs minus RIDGE  Brier -0.005 -0.024 0.007
+                SIMPLE_hs minus RIDGE    IPA  0.026 -0.041 0.126
+                SIMPLE_hs minus RIDGE   NB20  0.009 -0.025 0.042
+                RIDGE_rcs minus RIDGE      C  0.018 -0.012 0.044
+                RIDGE_rcs minus RIDGE  slope -0.076 -0.238 0.035
+                RIDGE_rcs minus RIDGE  Brier -0.006 -0.020 0.007
+                RIDGE_rcs minus RIDGE    IPA  0.033 -0.039 0.106
+                RIDGE_rcs minus RIDGE   NB20  0.002 -0.018 0.029
+                   FULL11 minus RIDGE      C -0.006 -0.014 0.007
+                   FULL11 minus RIDGE  slope -0.164 -0.343 0.028
+                   FULL11 minus RIDGE  Brier  0.003 -0.008 0.006
+                   FULL11 minus RIDGE    IPA -0.017 -0.030 0.045
+                   FULL11 minus RIDGE   NB20 -0.004 -0.022 0.024
+                     BE11 minus RIDGE      C -0.002 -0.025 0.008
+                     BE11 minus RIDGE  slope -0.135 -0.335 0.080
+                     BE11 minus RIDGE  Brier  0.003 -0.008 0.007
+                     BE11 minus RIDGE    IPA -0.017 -0.041 0.041
+                     BE11 minus RIDGE   NB20 -0.013 -0.028 0.021
+                    LASSO minus RIDGE      C -0.001 -0.015 0.006
+                    LASSO minus RIDGE  slope  0.042 -0.069 0.174
+                    LASSO minus RIDGE  Brier  0.002 -0.009 0.004
+                    LASSO minus RIDGE    IPA -0.008 -0.020 0.046
+                    LASSO minus RIDGE   NB20 -0.007 -0.026 0.018
+                    AHMAD minus RIDGE      C  0.000 -0.032 0.037
+                    AHMAD minus RIDGE  slope -0.172 -0.425 0.181
+                    AHMAD minus RIDGE  Brier  0.005 -0.014 0.013
+                    AHMAD minus RIDGE    IPA -0.025 -0.072 0.073
+                    AHMAD minus RIDGE   NB20 -0.015 -0.033 0.033
+                     ORIG minus RIDGE      C -0.007 -0.041 0.011
+                     ORIG minus RIDGE  slope -0.097 -0.310 0.148
+                     ORIG minus RIDGE  Brier  0.004 -0.009 0.013
+                     ORIG minus RIDGE    IPA -0.020 -0.071 0.048
+                     ORIG minus RIDGE   NB20 -0.016 -0.040 0.020
+ RIDGE (04, random folds) minus RIDGE      C -0.001 -0.005 0.003
+ RIDGE (04, random folds) minus RIDGE  slope  0.009 -0.071 0.111
  RIDGE (04, random folds) minus RIDGE  Brier  0.001 -0.008 0.002
- RIDGE (04, random folds) minus RIDGE    IPA -0.008 -0.009 0.041
- RIDGE (04, random folds) minus RIDGE   NB20 -0.001 -0.017 0.018
-                 BE11_rcs minus RIDGE      C  0.025 -0.006 0.055
+ RIDGE (04, random folds) minus RIDGE    IPA -0.006 -0.009 0.042
+ RIDGE (04, random folds) minus RIDGE   NB20 -0.001 -0.016 0.018
+                 BE11_rcs minus RIDGE      C  0.023 -0.007 0.054
 
 == Variability of the penalty, shrinkage factor and calibration slope across replicates ==
                                                         quantity apparent
-                                                    RIDGE lambda   0.0594
+                                                    RIDGE lambda   0.0541
                                                 RIDGE_rcs lambda   0.0165
                             SIMPLE_hs heuristic shrinkage factor   0.8050
      RIDGE calibration slope of replicate model in original data       NA
  RIDGE_rcs calibration slope of replicate model in original data       NA
  SIMPLE_hs calibration slope of replicate model in original data       NA
-  X2.5.   X25.  X50.  X75. X97.5. at_grid_edge_pct pct_slope_below_0.8
- 0.0615 0.1107 0.153 0.213  0.417              0.2                  NA
- 0.0158 0.0595 0.167 0.271  0.693             12.9                  NA
- 0.7435 0.8037 0.830 0.849  0.872               NA                  NA
- 0.8526 1.1090 1.246 1.434  2.053               NA                 1.3
- 0.7577 0.9820 1.151 1.339  1.955               NA                 4.6
- 0.7838 0.9609 1.058 1.168  1.434               NA                 3.3
+   2.5%    25%   50%   75% 97.5% at_grid_edge_pct pct_slope_below_0.8
+ 0.0478 0.0919 0.132 0.180 0.428              0.1                  NA
+ 0.0153 0.0251 0.138 0.243 0.762             19.1                  NA
+ 0.7435 0.8037 0.830 0.849 0.872               NA                  NA
+ 0.8337 1.0992 1.220 1.403 1.968               NA                 1.7
+ 0.7412 0.9692 1.115 1.312 1.974               NA                 4.8
+ 0.7838 0.9609 1.058 1.168 1.434               NA                 3.3
  pct_slope_above_1.2
                   NA
                   NA
                   NA
-                58.5
-                40.4
+                53.6
+                36.4
                 21.3
 SIMPLE_hs selected variable set in replicates (% of replicates, top 5):
 
@@ -146,40 +146,40 @@ age + anaemia + ejection_fraction + serum_creatinine + serum_sodium
 
 == Prediction instability at 100 days: mean absolute prediction error (MAPE) between replicate and apparent models ==
  procedure mape.mean mape.max width.mean width.max
-     RIDGE     0.050    0.143      0.220     0.655
- RIDGE_rcs     0.064    0.237      0.251     0.726
+     RIDGE     0.049    0.133      0.218     0.650
+ RIDGE_rcs     0.060    0.217      0.248     0.677
  SIMPLE_hs     0.053    0.179      0.239     0.834
-RIDGE      ICI at observed predictions: apparent 0.022, optimism-corrected 0.007 (valid replicates 1000)
-RIDGE_rcs  ICI at observed predictions: apparent 0.022, optimism-corrected 0.016 (valid replicates 1000)
+RIDGE      ICI at observed predictions: apparent 0.021, optimism-corrected 0.005 (valid replicates 1000)
+RIDGE_rcs  ICI at observed predictions: apparent 0.023, optimism-corrected 0.016 (valid replicates 1000)
 SIMPLE_hs  ICI at observed predictions: apparent 0.037, optimism-corrected 0.025 (valid replicates 1000)
 corrected_lo/hi = spread of the replicate optimism (variability of the correction), not a confidence interval
 
-== Primary model: ridge Cox, all 11 candidates. lambda.min = 0.0594 | log cumulative baseline hazard at 100 d (all predictors = 0): 2.376343 ==
+== Primary model: ridge Cox, all 11 candidates. lambda.min = 0.05413 | log cumulative baseline hazard at 100 d (all predictors = 0): -0.4379046 ==
 Coefficients are penalised log hazard ratios (no standard errors or p-values: not defined for ridge estimates)
                 term beta_ridge HR_ridge beta_per_SD beta_unpenalised_FULL11
-                 age     0.0371    1.038       0.441                  0.0463
-             anaemia     0.3252    1.384       0.161                  0.4056
-                lcpk     0.0470    1.048       0.053                  0.0671
-            diabetes     0.0677    1.070       0.033                  0.1262
-   ejection_fraction    -0.0373    0.963      -0.442                 -0.0479
- high_blood_pressure     0.3911    1.479       0.187                  0.4544
-             plt100k    -0.0278    0.973      -0.027                 -0.0453
-    serum_creatinine     0.2817    1.325       0.291                  0.3156
-        serum_sodium    -0.0401    0.961      -0.177                 -0.0425
-                 sex    -0.1157    0.891      -0.055                 -0.2159
-             smoking     0.0770    1.080       0.036                  0.1505
+                 age     0.0389    1.040       0.462                  0.0463
+             anaemia     0.3145    1.370       0.156                  0.4056
+                lcpk     0.0557    1.057       0.063                  0.0671
+            diabetes     0.1024    1.108       0.051                  0.1262
+   ejection_fraction    -0.0389    0.962      -0.461                 -0.0479
+ high_blood_pressure     0.3912    1.479       0.187                  0.4544
+             plt100k    -0.0288    0.972      -0.028                 -0.0453
+    serum_creatinine     0.3000    1.350       0.310                  0.3156
+        serum_sodium    -0.0206    0.980      -0.091                 -0.0425
+                 sex    -0.1058    0.900      -0.051                 -0.2159
+             smoking     0.0804    1.084       0.038                  0.1505
  ratio_ridge_to_unpenalised
-                       0.80
-                       0.80
-                       0.70
-                       0.54
+                       0.84
                        0.78
+                       0.83
+                       0.81
+                       0.81
                        0.86
-                       0.61
-                       0.89
-                       0.94
-                       0.54
-                       0.51
+                       0.64
+                       0.95
+                       0.48
+                       0.49
+                       0.53
 Predicted 100-day risk = 1 - exp(-exp(logH0_100 + sum(beta * x))), x on the scales of the data (lcpk = log CPK; platelets per 10^5/uL)
 
 == Secondary model (SIMPLE_hs): age + ejection_fraction + serum_creatinine | model chi2 87.13, candidate df 17, heuristic shrinkage 0.805 | logH0(100) -0.181348 ==
@@ -196,34 +196,34 @@ Spline knots (10th/50th/90th percentiles):
 50% 60.0                38              1.1
 90% 75.4                60              2.1
 
-Worked examples: survfit(newdata) check, max |difference| in % risk: 2.13e-14 
+Worked examples: survfit(newdata) check, max |difference| in % risk: 1.07e-14 
 == Worked examples, predicted 100-day risk (%) | other predictors: male, no anaemia/diabetes/smoking, sodium 137, CPK 250, platelets 262 000 ==
  patient age serum_creatinine ejection_fraction high_blood_pressure LP_primary
-       A  55              1.0                50                   0     -4.974
-       B  60              1.5                35                   1     -3.697
-       C  70              2.5                25                   1     -2.671
-       D  65              2.0                30                   0     -3.575
+       A  55              1.0                50                   0     -2.199
+       B  60              1.5                35                   1     -0.880
+       C  70              2.5                25                   1      0.198
+       D  65              2.0                30                   0     -0.732
  risk100_primary risk100_secondary risk100_ridge_rcs
-             7.2              10.0               5.1
-            23.4              20.1              15.6
-            52.5              57.3              51.4
-            26.0              34.5              20.2
+             6.9              10.0               5.1
+            23.5              20.1              16.9
+            54.5              57.3              55.1
+            26.7              34.5              22.1
 
 == Thirds of predicted risk, primary model (data-derived cut-points; illustration only) ==
         group   n deaths_total n_at_risk_100 KM_risk100 KM_lo KM_hi
-          Low 100           11            64        8.4   2.6  13.8
- Intermediate  99           26            64       21.0  12.4  28.8
-         High 100           59            45       45.4  34.4  54.5
+          Low 100           12            63       10.4   4.0  16.3
+ Intermediate  99           25            67       19.0  10.6  26.5
+         High 100           59            43       45.6  34.5  54.7
  mean_pred_risk100 pred_range   HR HR_lo HR_hi
-              10.2   2.0-15.4 1.00    NA    NA
-              21.2  15.4-28.2 2.42  1.19  4.89
-              43.9 28.2-100.0 7.21  3.78 13.75
-DCA primary   (apparent): net benefit above treat-all and treat-none at thresholds 0.04-0.99 (93 of 96 grid points from 0.04 to 0.99)
+              10.2   1.8-15.6 1.00    NA    NA
+              21.4  15.6-28.5 2.05  1.03  4.08
+              43.8 28.6-100.0 6.69  3.58 12.47
+DCA primary   (apparent): net benefit above treat-all and treat-none at thresholds 0.04-0.99 (95 of 96 grid points from 0.04 to 0.99)
 DCA secondary (apparent): net benefit above treat-all and treat-none at thresholds 0.06-0.94 (88 of 89 grid points from 0.06 to 0.94)
-Patients with predicted risk above 40% / 60% / 80% (primary): 47 13 3 
+Patients with predicted risk above 40% / 60% / 80% (primary): 46 13 2 
 
 == Proportional hazards (scaled Schoenfeld, KM time) ==
-Primary LP, whole follow-up: p = 0.119 | restricted to 0-100 days: p = 0.393
+Primary LP, whole follow-up: p = 0.077 | restricted to 0-100 days: p = 0.296
 Per predictor, unpenalised 11-variable model (descriptive):
                      chisq df     p
 age                  0.129  1 0.720
