@@ -6,31 +6,42 @@ Status key: **DONE (code)** = analysis is in this repository, numbers below come
 
 All performance numbers are optimism-corrected (full-process bootstrap, B = 1000, seed 20261010) at 100 days unless stated.
 
-## Final model (replaces the submitted three-variable model)
+## Models (decision of 2026-11-20, SAP §12 A10; supersedes the BE11 final model)
 
-Age, LVEF and serum creatinine (3-knot restricted cubic splines) plus high blood pressure, uniform shrinkage 0.846.
-Specification: `output/T5_model_specification.csv`, `output/T5_knots.csv`. Worked examples: `output/08_final_flexible.txt`.
+Numbers below were generated with R 4.3.3 / glmnet 4.1.8 and become final after the authors' rerun of `R/11_ridge_primary.R`
+(R 4.6.0 / glmnet 5.1). Optimism-corrected at 100 days, B = 1000, all steps repeated in each replicate.
 
-| Metric | Final model (shrunken) | Source |
-|---|---|---|
-| Harrell C, whole follow-up | 0.730 (0.694 to 0.791) | TS9, same as `06_rcs_bootstrap.txt` |
-| Harrell C, follow-up censored at 100 d | 0.725 (0.683 to 0.795; apparent 0.754) | TS9 |
-| Calibration slope | 1.00 (0.846 before shrinkage) | TS9 |
-| O/E at 100 d | 1.02 | TS9 |
-| ICI | 0.030 | TS9 |
-| IPA | 0.153 | TS9 |
-| Net benefit at 10 / 20 / 30% | 0.175 / 0.124 / 0.078 | TS9 |
+| Metric | Primary: ridge, 11 candidates | Secondary: age, LVEF, creatinine (splines, heuristic shrinkage) | Sensitivity: ridge + splines | Previous final (BE11 + splines + shrinkage) |
+|---|---|---|---|---|
+| Harrell C | 0.704 (0.672 to 0.771) | 0.731 (0.689 to 0.792) | 0.725 | 0.730 |
+| C, follow-up censored at 100 d | 0.699 | 0.724 | 0.721 | 0.725 |
+| Calibration slope | 0.987 (0.662 to 1.313) | 1.100 (0.842 to 1.372) | 0.904 | 1.00 by construction |
+| O/E | 1.008 | 1.014 | 1.022 | 1.018 |
+| IPA | 0.127 | 0.155 | 0.167 | 0.153 |
+| Net benefit 10 / 20 / 30% | 0.171 / 0.108 / 0.046 | 0.172 / 0.123 / 0.078 | 0.175 / 0.121 / 0.071 | 0.175 / 0.124 / 0.078 |
 
-Simplified three-variable alternative (no high blood pressure, shrinkage 0.880): difference in C against the final model 0.001 (-0.028 to 0.009), table T6b.
+Sources: `output/T10_primary_secondary_performance.csv`, `output/T10b_all_strategies_corrected.csv`, TS9.
+
+- Cost of parsimony (secondary minus primary): C +0.027 (-0.017 to 0.057); Brier and net benefit also not worse (`T14_paired_vs_primary.csv`). The 3-variable model loses no measurable predictive information against the 11-variable penalised model.
+- Splines vs linear (ridge + splines minus ridge): C +0.021 (-0.010 to 0.042).
+- Secondary model: heuristic shrinkage 0.805 in the full data (0.74 to 0.87 across replicates); corrected slope 1.10 means the heuristic factor (p = 17) shrinks somewhat too much, i.e. predictions slightly too close to the average. State it.
+- Ridge penalty variability: lambda 0.06 in the full data, 0.06 to 0.42 across replicates (2.5th to 97.5th percentile), at the edge of the grid in 0.2% (TS11). Calibration slope of replicate models in the original data: median 1.25, 1.3% below 0.8.
+- Prediction instability: mean absolute prediction error 0.050 (primary), 0.053 (secondary) (TS12, `FigS_prediction_instability.png`).
+- Worked examples, predicted 100-day risk, primary / secondary (`T12_worked_examples_primary.csv`; other predictors at stated reference values): A 7.2 / 10.0%; B 23.4 / 20.1%; C 52.5 / 57.3%; D 26.0 / 34.5%.
+- Risk thirds (primary; illustration): observed 100-day KM risk 8.4 / 21.0 / 45.4% vs mean predicted 10.2 / 21.2 / 43.9% (T13).
+- DCA (apparent): primary above both default strategies from 4% to 99%, but only 47 / 13 / 3 patients above 40 / 60 / 80%; main result = corrected NB at 10 to 30% (T15, `Fig_dca_primary.png`).
+- Proportional hazards of the primary linear predictor: p = 0.12 (whole follow-up), 0.39 (0 to 100 d).
+- Method detail to state: CV folds assigned by patient within bootstrap samples (otherwise duplicates leak between folds and too small a penalty is chosen; seen in a check).
+- Interpretation of ridge coefficients: penalised log hazard ratios, no p-values or confidence intervals (T11).
 
 ## Reviewer 2
 
 | # | Comment | Status | What to write |
 |---|---|---|---|
-| 1 | Absolute risks in the worked example are wrong | DONE (code) | Risks recomputed with `survfit(newdata=)`; replace every worked example with `output/08_final_flexible.txt`. |
+| 1 | Absolute risks in the worked example are wrong | DONE (code) | Risks recomputed with `survfit(newdata=)`; replace every worked example with `output/T12_worked_examples_primary.csv` (primary and secondary model). |
 | 2 | Baseline survival was the centred one (0.7996 at covariate means, not at zero) | DONE (code) | State the error openly. Report S0(100) for the stated reference patient and the centring values in the model table (T5). |
 | 3 | Model development: data-driven selection not included in validation; screening undocumented | DONE (code) + TEXT | Primary procedure = backward elimination from 11 candidates, repeated inside every bootstrap replicate. Say plainly that the original screening code was exploratory and was not retained, and that `ORIG` is a clean recoding that reproduces the submitted univariable estimates, starting model and final model (SAP A6). High blood pressure selected in 55.4% of replicates: report as selection instability. |
-| 4 | Sample size inadequate | DONE (code) + TEXT | Riley criteria: 829 (conservative) or 372 (optimistic) needed for 11 parameters; available 299, 96 events, 8.7 events per parameter (`output/03_samplesize*.txt`). State as main limitation; shrinkage is the mitigation. |
+| 4 | Sample size inadequate; penalised regression or pre-specified model with shrinkage suggested | DONE (code) + TEXT | Riley criteria: 829 (conservative) or 372 (optimistic) needed for 11 parameters; 299 available, 8.7 events per candidate parameter. Delete all EPV wording. **Primary model is now ridge (all 11, no selection), as the reviewer suggested** (SAP A10); variable selection not recommended at this events-per-variable (Heinze et al. 2018). Pre-specification cannot be claimed (plan written after first analysis): say so. Variability of penalty and predictions reported (Martin 2021; Riley & Collins 2023). |
 | 5 | Target population and endpoint ("systolic", "all-cause") | DONE (code) + TEXT | 60 of 299 have LVEF >= 50%: drop "systolic" from title and text. Describe as "patients hospitalised with heart failure (NYHA III to IV), described by the source study as having left ventricular systolic dysfunction; recorded LVEF 14 to 80%". Under the 2026 ESC guideline (HFrEF = LVEF < 50%, HFpEF = LVEF >= 50%; no HFmrEF) this is 239 HFrEF and 60 HFpEF. Sensitivity analysis restricted to LVEF < 50% (n = 239, 82 deaths): apparent C 0.776, O/E 0.98, ICI 0.046 (TS7). Cause of death was not adjudicated in the source study: write "death during follow-up", not "all-cause mortality" as a verified endpoint. Change the title. |
 | 6 | Guideline citation (ESC 2026) | TEXT + AUTHOR | Cite: Køber L, Adamo M, et al. 2026 ESC Guidelines for the management of heart failure. Eur Heart J 2026;47(38):5346-5457. doi:10.1093/eurheartj/ehag100. Remove any LVEF 41 to 49% (HFmrEF) wording or label it as the 2021 definition. Every sentence attributed to the guideline must be checked against the guideline text by the authors (not checked here). |
 | 7 | Novelty overstated | TEXT | Reframe as re-analysis and transparent validation of a public dataset already analysed by Ahmad 2017 and Chicco 2020; no claim of a new predictor set. |

@@ -28,5 +28,7 @@ run R/07_sensitivity.R
 run R/08_final_flexible.R
 run R/09_calibration_h2h.R
 run R/10_final_model_checks.R
+echo ">>> R/11_ridge_primary.R (primary model; second slow step)"
+COMBINE=1 "$RSCRIPT" R/11_ridge_primary.R > output/log_11_ridge_primary.log 2>&1 || { echo "FAILED: R/11_ridge_primary.R"; exit 1; }
 run R/99_session_info.R
 echo "Done. Tables, text summaries and figures are in output/."

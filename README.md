@@ -4,14 +4,14 @@ Code, data, analysis plan and results for the revised manuscript.
 
 - **What to change in the manuscript, comment by comment:** `REVISION_CHECKLIST.md`.
 - **Plan:** `SAP.md` (locked 2026-10-11; amendments after locking are listed in §11 and §12 and are declared in the paper).
-- **Reproduce everything:** `./run_all.sh` (about 40–60 minutes with 2 cores; the two bootstraps are the slow steps).
-- **Final model (SAP §12 A5):** backward elimination from all 11 candidates (the pre-specified primary algorithm, "BE11"),
-  which retains age, LVEF, serum creatinine and high blood pressure; the three continuous variables are then refitted with
-  restricted cubic splines (3 knots), the coefficients are shrunk by the full-process optimism-corrected calibration slope,
-  and the baseline cumulative hazard is re-estimated. Complete specification: `output/T5_model_specification.csv`,
-  `output/T5_knots.csv`, `output/08_final_flexible.txt`.
-- **Simplified alternative:** the same steps starting from the procedure of the submitted manuscript ("ORIG"), which gives a
-  3-variable model (age, LVEF, serum creatinine). It is compared head-to-head with the final model in `output/T6b_head_to_head_flexible.csv`.
+- **Reproduce everything:** `./run_all.sh` (about 50–70 minutes with 2 cores; the three bootstraps are the slow steps).
+- **Primary model (SAP §12 A10, 2026-11-20):** ridge-penalised Cox model with all 11 candidates, no variable selection;
+  penalty re-tuned in every bootstrap replicate (folds by patient). Coefficients: `output/T11_primary_ridge_coefficients.csv`;
+  performance: `output/T10_primary_secondary_performance.csv`; everything else: `output/11_ridge_primary.txt`.
+- **Secondary (parsimonious) model:** age, LVEF, serum creatinine (3-knot splines), from the reconstructed submitted procedure,
+  with heuristic shrinkage recomputed in every replicate: `output/T11b_secondary_model_specification.csv`. Paired comparison
+  with the primary model ("cost of parsimony"): `output/T14_paired_vs_primary.csv`.
+- **Sensitivity:** ridge with splines; the previous final model (BE11 + splines + shrinkage, SAP §12 A5; `output/T5_*`, `08_final_flexible.txt`).
 
 ## The submitted procedure is a reconstruction
 
@@ -60,6 +60,7 @@ Seed 20261010; bootstrap B = 1000; resampling indices are fixed up-front, so res
 | R/07_sensitivity.R | S1–S8: placeholder values, multiple imputation, LVEF < 50%, functional form, influence, proportional hazards, 200 days, variance inflation factors |
 | R/08_final_flexible.R | final model and simplified alternative: coefficients, shrinkage, baseline, worked examples, risk groups, DCA, figures |
 | R/09_calibration_h2h.R | optimism-corrected smooth calibration curve before shrinkage (TS5) and for the final shrunken model (TS5b), optimism-corrected performance of the final shrunken model incl. C restricted to 100 days (TS9), paired head-to-head vs Ahmad / full model / simplified model (T6b), calibration by quintile with baseline n and n at risk (TS6) |
+| R/11_ridge_primary.R | primary (ridge), secondary (3-variable, heuristic shrinkage) and ridge-spline models: full bootstrap, all-strategy comparison (T10b), paired differences vs primary (T14), penalty/shrinkage/slope variability (TS11), prediction instability (TS12), calibration curves (TS13), coefficients (T11, T11b), worked examples (T12), risk thirds (T13), DCA (T15) |
 | R/10_final_model_checks.R | final-model robustness: subsets (TS7), LVEF truncated at 60% (TS10), proportional hazards, influence, 200 days (exploratory), optimism including the linear-vs-spline choice (TS8) |
 | R/99_session_info.R | R and package versions |
 
@@ -75,11 +76,14 @@ Failed fits and warnings in each bootstrap are counted per procedure (`output/bo
 
 ## Computing a prediction
 
-100-day risk = 1 − exp(−exp(logH0(100) + LP)), where LP is the sum of shrunken coefficient × term and logH0(100) is the
-log cumulative baseline hazard at LP = 0 (all in `output/T5_model_specification.csv`). For a spline variable x with knots
-k1 < k2 < k3 (`output/T5_knots.csv`) the two terms are x itself and
+Primary model: 100-day risk = 1 − exp(−exp(logH0(100) + LP)), LP = sum of ridge coefficient × predictor on the scales of the
+data (log CPK; platelets per 10^5/µL), logH0(100) = log cumulative baseline hazard at LP = 0 (`output/11_ridge_primary.txt`).
+Worked examples (checked against `survfit(newdata = )`): `output/T12_worked_examples_primary.csv`.
+
+Secondary and previous models use the same formula with spline terms. For a spline variable x with knots k1 < k2 < k3
+(10th/50th/90th percentiles, `output/T5_knots.csv`) the two terms are x itself and
 
     [ (x−k1)+^3 − (x−k2)+^3 (k3−k1)/(k3−k2) + (x−k3)+^3 (k2−k1)/(k3−k2) ] / (k3−k1)^2,   with (u)+ = max(u, 0).
 
-Worked examples, checked against `survfit(coxph, newdata = )`: `output/T5b_worked_examples_flexible.csv`.
-The model has been validated internally only; it requires external validation before any clinical use.
+Previous final model worked examples: `output/T5b_worked_examples_flexible.csv`.
+The models have been validated internally only; it requires external validation before any clinical use.
