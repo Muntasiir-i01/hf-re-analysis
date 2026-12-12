@@ -61,6 +61,7 @@ Seed 20261010; bootstrap B = 1000; resampling indices are fixed up-front, so res
 | R/08_final_flexible.R | final model and simplified alternative: coefficients, shrinkage, baseline, worked examples, risk groups, DCA, figures |
 | R/09_calibration_h2h.R | optimism-corrected smooth calibration curve before shrinkage (TS5) and for the final shrunken model (TS5b), optimism-corrected performance of the final shrunken model incl. C restricted to 100 days (TS9), paired head-to-head vs Ahmad / full model / simplified model (T6b), calibration by quintile with baseline n and n at risk (TS6) |
 | R/11_ridge_primary.R | primary (ridge), secondary (3-variable, heuristic shrinkage) and ridge-spline models: full bootstrap, all-strategy comparison (T10b), paired differences vs primary (T14), penalty/shrinkage/slope variability (TS11), prediction instability (TS12), calibration curves (TS13), coefficients (T11, T11b), worked examples (T12), risk thirds (T13), DCA (T15) |
+| R/12_sensitivity_primary.R | primary and secondary models: exclusion of creatinine placeholder rows with bootstrap, multiple imputation of placeholder values (TS14, TS14b), leave-one-out influence for ridge (TS15) |
 | R/10_final_model_checks.R | final-model robustness: subsets (TS7), LVEF truncated at 60% (TS10), proportional hazards, influence, 200 days (exploratory), optimism including the linear-vs-spline choice (TS8) |
 | R/99_session_info.R | R and package versions |
 
