@@ -54,3 +54,8 @@ Five most influential patients (row, died, time, change):
  218    1  196      0.076        9.0 70  427
  132    0  107      0.069        6.1 45 1082
 Removing all five together: largest change in predicted risk 0.199, mean 0.0202; C in the remaining patients 0.743 (all: 0.733)
+
+== S7p: 200 days (exploratory, apparent) ==
+ n_at_risk_200 KM_risk_200 mean_pred_200 OE_200 procedure
+            78       0.369         0.367  1.005     RIDGE
+            78       0.369         0.365  1.013 SIMPLE_hs

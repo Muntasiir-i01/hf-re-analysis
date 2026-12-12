@@ -37,7 +37,7 @@ rows <- list(
   c("LVEF, %, mean (SD)", fmt_msd(d$ejection_fraction), fmt_msd(g0$ejection_fraction), fmt_msd(g1$ejection_fraction), t.test(g0$ejection_fraction, g1$ejection_fraction)$p.value),
   c("Serum creatinine, mg/dL, median [IQR]", fmt_med(d$serum_creatinine), fmt_med(g0$serum_creatinine), fmt_med(g1$serum_creatinine), wilcox.test(g0$serum_creatinine, g1$serum_creatinine)$p.value),
   c("Serum sodium, mEq/L, mean (SD)", fmt_msd(d$serum_sodium), fmt_msd(g0$serum_sodium), fmt_msd(g1$serum_sodium), t.test(g0$serum_sodium, g1$serum_sodium)$p.value),
-  c("CPK, U/L, median [IQR]", fmt_med(d$creatinine_phosphokinase), fmt_med(g0$creatinine_phosphokinase), fmt_med(g1$creatinine_phosphokinase), wilcox.test(g0$creatinine_phosphokinase, g1$creatinine_phosphokinase)$p.value),
+  c("CPK, median [IQR] (unit not reported by the original authors)", fmt_med(d$creatinine_phosphokinase), fmt_med(g0$creatinine_phosphokinase), fmt_med(g1$creatinine_phosphokinase), wilcox.test(g0$creatinine_phosphokinase, g1$creatinine_phosphokinase)$p.value),
   c("Platelets, 10^3/uL, median [IQR]", fmt_med(d$platelets / 1000), fmt_med(g0$platelets / 1000), fmt_med(g1$platelets / 1000), wilcox.test(g0$platelets, g1$platelets)$p.value),
   c("Anaemia, n (%)", fmt_n(d$anaemia), fmt_n(g0$anaemia), fmt_n(g1$anaemia), chisq.test(table(d$anaemia, d$DEATH_EVENT))$p.value),
   c("Diabetes, n (%)", fmt_n(d$diabetes), fmt_n(g0$diabetes), fmt_n(g1$diabetes), chisq.test(table(d$diabetes, d$DEATH_EVENT))$p.value),

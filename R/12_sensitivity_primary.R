@@ -4,6 +4,7 @@
 # S2p  placeholder values (creatinine, platelets 263358.03, CPK 582) set to missing, multiple imputation (m = 20, as in
 #      07_sensitivity.R), models refitted in each imputed data set (apparent performance)
 # S5p  influence for the ridge model: leave-one-out refits with the penalty fixed at its full-data value
+# S7p  200-day exploratory calibration-in-the-large (apparent)
 # Model definitions identical to R/11_ridge_primary.R.
 source("R/00_functions.R"); source("R/00_splines.R")
 suppressPackageStartupMessages(library(mice))
@@ -111,4 +112,14 @@ m5 <- fit_ridge(COLS_LIN, d[-top, ], "drop5", NULL, lambda = chk$lambda); r5 <- 
 cat(sprintf("Removing all five together: largest change in predicted risk %.3f, mean %.4f; C in the remaining patients %.3f (all: %.3f)\n",
             max(abs(r5 - r_full)), mean(abs(r5 - r_full)), perf(m5, d[-top, ])["C"], perf(chk, d)["C"]))
 write.csv(data.frame(row = seq_len(nrow(d)), loo), "output/TS15_ridge_influence.csv", row.names = FALSE)
+
+# ---- S7p: 200 days, exploratory (apparent; full-data models) ----
+cat("\n== S7p: 200 days (exploratory, apparent) ==\n")
+km200 <- summary(survfit(Surv(time, DEATH_EVENT) ~ 1, data = d), times = 200)
+set.seed(SEED, kind = "Mersenne-Twister"); msec <- dev_simple(d)
+s7 <- do.call(rbind, lapply(list(RIDGE = chk, SIMPLE_hs = msec), function(m) {
+  r <- risk_at(m, d, t = 200); data.frame(n_at_risk_200 = km200$n.risk, KM_risk_200 = 1 - km200$surv, mean_pred_200 = mean(r), OE_200 = (1 - km200$surv) / mean(r))
+}))
+s7$procedure <- rownames(s7); print(transform(s7, KM_risk_200 = round(KM_risk_200, 3), mean_pred_200 = round(mean_pred_200, 3), OE_200 = round(OE_200, 3)), row.names = FALSE)
+write.csv(s7, "output/TS16_200day_primary.csv", row.names = FALSE)
 sink()
