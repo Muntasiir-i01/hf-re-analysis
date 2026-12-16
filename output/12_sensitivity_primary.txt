@@ -1,12 +1,12 @@
-Check against R/11 primary model: lambda 0.0594 | max |difference| in coefficients: 0.0346 (R/11 values from the reference run; small differences expected if glmnet versions differ)
+Check against R/11 primary model: lambda 0.05413 | max |difference| in coefficients: 0.0114 (R/11 values from the reference run; small differences expected if glmnet versions differ)
 
 == S1p: exclude 19 creatinine placeholder rows: n = 280, deaths = 88; bootstrap B = 500 ==
        analysis procedure metric apparent corrected valid reference_all_299
- S1p exclude 19     RIDGE      C    0.725     0.692   500             0.706
- S1p exclude 19     RIDGE  slope    1.220     1.001   500             0.996
- S1p exclude 19     RIDGE     OE    0.990     1.012   500             1.009
- S1p exclude 19     RIDGE    IPA    0.161     0.114   500             0.129
- S1p exclude 19     RIDGE   NB20    0.117     0.106   500             0.114
+ S1p exclude 19     RIDGE      C    0.726     0.696   500             0.706
+ S1p exclude 19     RIDGE  slope    1.193     0.995   500             0.996
+ S1p exclude 19     RIDGE     OE    0.994     1.016   500             1.009
+ S1p exclude 19     RIDGE    IPA    0.160     0.116   500             0.129
+ S1p exclude 19     RIDGE   NB20    0.113     0.103   500             0.114
  S1p exclude 19 SIMPLE_hs      C    0.750     0.725   500             0.731
  S1p exclude 19 SIMPLE_hs  slope    1.290     1.111   500             1.100
  S1p exclude 19 SIMPLE_hs     OE    0.996     1.018   500             1.014
@@ -15,23 +15,23 @@ Check against R/11 primary model: lambda 0.0594 | max |difference| in coefficien
 SIMPLE_hs selects in the reduced data: age + ejection_fraction + serum_creatinine | heuristic shrinkage 0.775 
 Ridge coefficients, reduced data vs all 299 (reference run):
                 term all_299 excl_19
-                 age  0.0389  0.0330
-             anaemia  0.3145  0.3499
-                lcpk  0.0557  0.0509
-            diabetes  0.1024  0.0356
-   ejection_fraction -0.0389 -0.0336
- high_blood_pressure  0.3912  0.3256
-             plt100k -0.0288 -0.0546
-    serum_creatinine  0.3000  0.2645
-        serum_sodium -0.0206 -0.0348
-                 sex -0.1058 -0.1128
-             smoking  0.0804  0.1267
+                 age  0.0389  0.0358
+             anaemia  0.3145  0.3461
+                lcpk  0.0557  0.0646
+            diabetes  0.1024  0.0828
+   ejection_fraction -0.0389 -0.0360
+ high_blood_pressure  0.3912  0.3288
+             plt100k -0.0288 -0.0556
+    serum_creatinine  0.3000  0.2889
+        serum_sodium -0.0206 -0.0109
+                 sex -0.1058 -0.1032
+             smoking  0.0804  0.1408
 
 == S2p: placeholders set to missing, multiple imputation (m = 20, PMM; event indicator + Nelson-Aalen in the imputation model) ==
 Apparent performance across the 20 imputed data sets (mean, min, max) vs apparent in the data as distributed:
-  ridge_C                mean 0.732 (0.727 to 0.736)
-  ridge_IPA              mean 0.173 (0.162 to 0.180)
-  ridge_beta_creatinine  mean 0.252 (0.212 to 0.286)
+  ridge_C                mean 0.731 (0.726 to 0.736)
+  ridge_IPA              mean 0.170 (0.158 to 0.178)
+  ridge_beta_creatinine  mean 0.277 (0.234 to 0.308)
   simple_C               mean 0.754 (0.749 to 0.759)
   simple_IPA             mean 0.206 (0.190 to 0.214)
   as distributed: ridge C 0.734, IPA 0.174, creatinine beta 0.3000; secondary C 0.752, IPA 0.201
@@ -44,18 +44,18 @@ Secondary-model variable set selected in the imputed data sets:
 age + ejection_fraction + serum_creatinine + serum_sodium + anaemia 
                                                                   8 
 
-== S5p: influence on the primary ridge model: leave-one-out refits, penalty fixed at 0.0594 ==
-Largest change in any patient's predicted 100-day risk when one patient is removed: 0.137 (median over removals 0.0091)
+== S5p: influence on the primary ridge model: leave-one-out refits, penalty fixed at 0.05413 ==
+Largest change in any patient's predicted 100-day risk when one patient is removed: 0.102 (median over removals 0.0090)
 Five most influential patients (row, died, time, change):
  row died time max_change creatinine ef  cpk
- 200    0  186      0.137        1.8 35 1211
- 229    0  207      0.115        5.0 25   56
-  53    1   43      0.080        6.8 62 3964
- 218    1  196      0.076        9.0 70  427
- 132    0  107      0.069        6.1 45 1082
-Removing all five together: largest change in predicted risk 0.199, mean 0.0202; C in the remaining patients 0.743 (all: 0.733)
+ 229    0  207      0.102        5.0 25   56
+ 218    1  196      0.098        9.0 70  427
+ 132    0  107      0.066        6.1 45 1082
+  53    1   43      0.064        6.8 62 3964
+ 211    0  188      0.054        1.0 17  212
+Removing all five together: largest change in predicted risk 0.171, mean 0.0132; C in the remaining patients 0.743 (all: 0.733)
 
 == S7p: 200 days (exploratory, apparent) ==
  n_at_risk_200 KM_risk_200 mean_pred_200 OE_200 procedure
-            78       0.369         0.367  1.005     RIDGE
+            78       0.369         0.368  1.003     RIDGE
             78       0.369         0.365  1.013 SIMPLE_hs
