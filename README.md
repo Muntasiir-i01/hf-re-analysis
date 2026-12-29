@@ -2,7 +2,6 @@
 
 Code, data, analysis plan and results for the revised manuscript.
 
-- **What to change in the manuscript, comment by comment:** `REVISION_CHECKLIST.md`.
 - **Plan:** `SAP.md` (locked 2026-10-11; amendments after locking are listed in §11 and §12 and are declared in the paper).
 - **Reproduce everything:** `./run_all.sh` (about 50–70 minutes with 2 cores; the three bootstraps are the slow steps).
 - **Primary model (SAP §12 A10, 2026-11-20):** ridge-penalised Cox model with all 11 candidates, no variable selection;
