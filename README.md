@@ -44,6 +44,17 @@ BE11 and ORIG were identical. Ridge and LASSO rows differed by up to 0.004 in co
 5.3 percentage points in LASSO selection frequency.
 Seed 20261010; bootstrap B = 1000; resampling indices are fixed up-front, so results do not depend on the number of cores.
 
+## Licence
+
+Code: MIT License (`LICENSE`). Data in `data/`: CC BY 4.0, credited to the original authors (see Data above); the MIT
+License does not apply to it.
+
+## Use of an AI assistant
+
+An AI assistant (Claude, Anthropic) was used to help plan the revised analyses and to write and check the analysis code;
+its commits are labelled in the history. The authors reran the scripts on their own computer; the agreement between that
+run and the earlier outputs is described under Software.
+
 ## Scripts
 
 | Script | Produces |
