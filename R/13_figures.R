@@ -88,7 +88,7 @@ if (file.exists(rf)) {
 d0 <- load_data()
 z <- cox.zph(fitcox(c("age", "ejection_fraction", "serum_creatinine"), d0), transform = "identity")
 s3 <- function() {
-  par(mfrow = c(1, 3), mar = c(3.2, 3.4, 1.6, 0.6), mgp = c(2, 0.6, 0), cex = 0.75, family = "sans")
+  par(mfrow = c(1, 3), mar = c(3.2, 3.4, 1.6, 1.6), mgp = c(2, 0.6, 0), cex = 0.75, family = "sans")
   nm <- c("A  Age", "B  LVEF", "C  Serum creatinine")
   for (i in 1:3) { plot(z[i], resid = TRUE, se = TRUE, xlab = "Follow-up time (days)", ylab = "Beta(t)", lwd = 1, cex = 0.5)
     abline(h = coef(fitcox(c("age", "ejection_fraction", "serum_creatinine"), d0))[i], lty = 3, col = "grey40")
