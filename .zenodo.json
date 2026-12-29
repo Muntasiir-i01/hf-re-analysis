@@ -2,7 +2,7 @@
   "title": "Analysis code: Development and internal validation of prognostic models for 100-day mortality in patients hospitalised with advanced heart failure: a secondary analysis of a public cohort from Pakistan",
   "description": "<p>R code, statistical analysis plan with dated amendments, result tables and figures for a secondary analysis of the Heart Failure Clinical Records dataset (299 patients, 96 deaths). Includes the development and internal validation of a ridge-penalised Cox model with 11 predictors and a three-variable secondary model, with full-process bootstrap validation, calibration, decision curve analysis and sensitivity analyses.</p><p>The code is under the MIT License. The dataset in <code>data/</code> is third-party material under CC BY 4.0 (Ahmad et al. 2017; UCI Machine Learning Repository).</p>",
   "creators": [
-    {"name": "Muntasir, Mamun", "affiliation": "Department of Statistics and Data Science, Jahangirnagar University, Savar, Dhaka, Bangladesh"},
+    {"name": "Mamun, Muntasir", "affiliation": "Department of Statistics and Data Science, Jahangirnagar University, Savar, Dhaka, Bangladesh"},
     {"name": "Basak, Tapati", "affiliation": "Department of Statistics and Data Science, Jahangirnagar University, Savar, Dhaka, Bangladesh"}
   ],
   "license": "mit",
