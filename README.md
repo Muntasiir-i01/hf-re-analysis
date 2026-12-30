@@ -51,7 +51,8 @@ License does not apply to it.
 ## Use of an AI assistant
 
 An AI assistant (Claude, Anthropic) was used to help plan the revised analyses and to write and check the analysis code;
-its commits are labelled in the history. The authors reran the scripts on their own computer; the agreement between that
+most of its commits are labelled in the history, but the first scripts, also written with
+the assistant, were committed under the first author's name. The authors reran the scripts on their own computer; the agreement between that
 run and the earlier outputs is described under Software.
 
 ## Scripts
